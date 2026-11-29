@@ -131,7 +131,11 @@ function draw(c,scope,hits,fit){
    ...(KOK?[]:[{type:'custom',coordinateSystem:'geo',z:1,data:[{name:INDIA,value:[77,34]}],renderItem:(p,api)=>({type:'polygon',shape:{points:KM.map(q=>api.coord(q))},style:{fill:isIn?hl:land,stroke:isIn?hl:land,lineWidth:1}})}]),
    {type:'scatter',coordinateSystem:'geo',symbolSize:7,itemStyle:{color:css('--mut'),opacity:.6},data:[]},
    {type:'scatter',coordinateSystem:'geo',symbolSize:symFn,cursor:'pointer',itemStyle:{color:css('--acc')},label:{show:false},data:hits.map(pt)}]},true)}
+function cardHtml(b){return `<article class="bc" id="b${B.indexOf(b)}"><h3>${b[0]}</h3><dl>
+ <dt>Year</dt><dd>${yrs(b)}</dd><dt>Place</dt><dd>${b[11]}, ${b[3]}</dd><dt>Nations involved</dt><dd>${b[7]}</dd>
+ <dt>Victor</dt><dd>${b[6]}</dd><dt>Casualties</dt><dd>${b[8]}</dd><dt>Equipment used &amp; lost</dt><dd>${b[9]}</dd><dt>Reason</dt><dd>${b[10]}</dd>${b[15]?'<dt>Aftermath &amp; source</dt><dd>'+b[15]+'</dd>':''}</dl><a class="wk" href="${wk(b)}" target="_blank" rel="noopener noreferrer">Read about this battle on Wikipedia ↗</a></article>`}
 function render(){
+ const sq=$('sq').value.trim();if(sq.length>1){renderSearch(sq);return}
  const c=pick(),y=getRange();$('ye').textContent='';
  if(y==='bad'||y==='none'){const a=+cp.value;$('ye').textContent='Invalid input';$('status').textContent=y==='none'?'Invalid input: select a century first.':'Invalid input: the year must be between '+lab(a)+' and '+lab(a+100)+'.';$('cards').innerHTML='';$('bg').classList.remove('on');draw(c||'',[],[]);return}
  if(c===null){$('status').textContent='No country matches “'+cs.value+'”. Pick one from the list.';return}
@@ -143,9 +147,7 @@ function render(){
  if(warMode){groups={};list.forEach(b=>{const w=warOf(b);(groups[w]=groups[w]||[]).push(b)});if(selWar&&groups[selWar]){list=groups[selWar];mapWar=selWar}else{selWar='';mapWar=''}hits=list}
  $('status').textContent=idle?'Select a country, continent or year to see battles.':(list.length?list.length+' battle'+(list.length>1?'s':''):'No battles in the dataset')+' · '+(c||ct.value||'all countries')+' · '+(y===null?'all time':y[0]===y[1]?lab(y[0]):lab(y[0])+' – '+lab(y[1]))+(c&&y===null?' · map marks the top '+TOP+' by casualties':'');
  if(warMode){const gk=Object.keys(groups).length;$('status').textContent=(selWar?selWar+' · '+list.length+' battle'+(list.length>1?'s':''):gk+' war'+(gk===1?'':'s')+' and campaigns')+' · '+(c||ct.value||'all countries')+' · '+lab(y[0])+' – '+lab(y[1])+(selWar?'':' · select one to see its battles')}
- $('cards').innerHTML=(warMode&&!selWar)?warCards(groups):(warMode?'<button class="btn" id="wback">← All wars in this period</button>':'')+list.map(b=>`<article class="bc" id="b${B.indexOf(b)}"><h3>${b[0]}</h3><dl>
- <dt>Year</dt><dd>${yrs(b)}</dd><dt>Place</dt><dd>${b[11]}, ${b[3]}</dd><dt>Nations involved</dt><dd>${b[7]}</dd>
- <dt>Victor</dt><dd>${b[6]}</dd><dt>Casualties</dt><dd>${b[8]}</dd><dt>Equipment used &amp; lost</dt><dd>${b[9]}</dd><dt>Reason</dt><dd>${b[10]}</dd>${b[15]?'<dt>Aftermath &amp; source</dt><dd>'+b[15]+'</dd>':''}</dl><a class="wk" href="${wk(b)}" target="_blank" rel="noopener noreferrer">Read about this battle on Wikipedia ↗</a></article>`).join('');
+ $('cards').innerHTML=(warMode&&!selWar)?warCards(groups):(warMode?'<button class="btn" id="wback">← All wars in this period</button>':'')+list.map(cardHtml).join('');
  let mh=hits,msc=idle?[]:scope;if(mapWar){mh=B.filter(b=>warOf(b)===mapWar);msc=mh;$('status').textContent+=' · map: all '+mh.length+' battle'+(mh.length>1?'s':'')+' of '+mapWar}
  draw(c,msc,mh,!!mapWar)}
 const WO={'Marathon':'First Persian invasion of Greece (492–490 BCE)','Thermopylae':'Second Persian invasion of Greece (480–479 BCE)','Salamis':'Second Persian invasion of Greece (480–479 BCE)','Cannae':'Second Punic War (218–201 BCE)','Zama':'Second Punic War (218–201 BCE)','Teutoburg Forest':'Roman expansion under Augustus','Adrianople':'Gothic War (376–382 CE)','Hastings':'Norman Conquest of England (1066)','Agincourt':'Hundred Years’ War (1337–1453)','Gettysburg':'American Civil War (1861–1865)','Tsushima':'Russo-Japanese War (1904–1905)','Verdun':'World War I (1914–1918)','Dien Bien Phu':'First Indochina War (1946–1954)','Stalingrad':'Eastern Front of World War II (1941–1945)','Normandy (D-Day)':'Western Front of World War II (1939–1945)','Midway':'Pacific War (1941–1945)','Battle of Khalkhin Gol (earlier conflict)':'Soviet–Japanese border war (1939)'};
@@ -169,7 +171,7 @@ cp.innerHTML='<option value="">All time</option>'+Array.from({length:26},(_,i)=>
 function getRange(){if(cp.value==='')return yi.value.trim()===''?null:'none';const a=+cp.value,v=yi.value.trim();if(v!==''){const n=Number(v);if(!Number.isInteger(n)||n<a||n>a+100)return 'bad';return [n,n]}return [a,a+100]}
 cp.onchange=()=>{yi.value='';render()};yi.oninput=render;
 $('zi').onclick=()=>zoomBy(1.4);$('zo').onclick=()=>zoomBy(1/1.4);
-$('rs').onclick=()=>{cs.value='';ct.value='';cp.value='';yi.value='';render()};
+$('rs').onclick=()=>{cs.value='';ct.value='';cp.value='';yi.value='';$('sq').value='';render()};
 window.addEventListener('resize',()=>chart&&chart.resize());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!$('battles').classList.contains('hide'))render()});
 function go(v){document.querySelector('header').classList.toggle('hide',v!=='battles');if(v!=='battles')$('bg').classList.remove('on');$('home').classList.toggle('hide',v==='battles');$('battles').classList.toggle('hide',v!=='battles');location.hash=v;if(v==='battles')render()}

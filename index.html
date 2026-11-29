@@ -35,6 +35,8 @@
 <section id="battles" class="hide">
  <button class="btn back" onclick="go('')">← Home</button>
  <div class="bar">
+  <label>Search battles<input type="search" id="sq" list="sl" placeholder="Name, place, country or war" autocomplete="off"></label>
+  <datalist id="sl"></datalist>
   <label>Country (type, pick or click map)<input id="cs" list="cl" placeholder="All countries" autocomplete="off"></label>
   <datalist id="cl"></datalist>
   <label>Continent<select id="ct"><option value="">All continents</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>Oceania</option><option>South America</option></select></label>
@@ -54,4 +56,5 @@
 <script src="data-world-war-2-and-asia.js"></script>
 <script src="data-napoleonic-and-american-revolution.js"></script>
 <script src="data-colonial-wars.js"></script>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script>
+<script src="search.js"></script></body></html>
