@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chronicle of Wars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;--bg:#f6f1e7;--card:#fffaf0;--ink:#2a2118;--mut:#7a6a58;--line:#d9ccb6;--sea:#dfe9ee;--land:#e9dcc0;--acc:#a32a1f;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18140f;--card:#231d16;--ink:#efe6d6;--mut:#a29479;--line:#3b3226;--sea:#1b2630;--land:#3a3326;--acc:#e0594a}}
@@ -59,6 +60,51 @@ body{background-image:radial-gradient(circle at 15% 0%,rgba(163,42,31,.08),trans
 .wcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:left;color:inherit;font:inherit;cursor:pointer}.wcard:hover{border-color:var(--acc)}.wcard h3{margin:0 0 4px;font-size:1.05rem}.wcard small{color:var(--mut)}#wback{grid-column:1/-1;justify-self:start}
 .wk{display:inline-block;margin-top:10px;color:var(--acc);font-size:.9rem}
 .note{font-size:.8rem;color:var(--mut);margin-top:16px}
+.wp{min-height:65vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.wp .back{align-self:flex-start}.wp h1{margin:0}.wp>p{color:var(--mut);margin:6px 0 0}
+.wopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;width:100%;max-width:900px;margin:28px 0 8px}
+.wopt{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:30px 18px;cursor:pointer;color:inherit;font:inherit;text-align:center;transition:transform .15s,border-color .15s}.wopt:hover{border-color:var(--acc);transform:translateY(-3px)}.wopt .ic{font-size:2.6rem}.wopt h2{margin:6px 0 4px;font-size:1.3rem}.wopt span{color:var(--mut);font-size:.9rem}
+/* ===== New aura: obsidian + ember ===== */
+:root:not([data-theme="none"]){color-scheme:dark;--bg:#080a12;--card:rgba(22,27,44,.66);--ink:#efeae0;--mut:#9ba3ba;--line:rgba(255,255,255,.10);--sea:#0b1220;--land:#1f2840;--acc:#f5a638;--acc2:#e8553a}
+body{font:16px/1.6 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background-image:none;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(40% 35% at 20% 15%,rgba(245,166,56,.20),transparent 70%),radial-gradient(38% 38% at 85% 20%,rgba(110,80,220,.24),transparent 70%),radial-gradient(45% 40% at 60% 95%,rgba(232,85,58,.16),transparent 70%),radial-gradient(30% 30% at 5% 85%,rgba(30,160,170,.14),transparent 70%);filter:blur(30px);animation:aura 26s ease-in-out infinite alternate}
+@keyframes aura{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.12)}}
+h1,h2,h3,.stat b,.crest{font-family:Cinzel,Georgia,'Times New Roman',serif}
+.hero{padding:60px 12px 16px}
+.crest{font-size:2.6rem;color:var(--acc);text-shadow:0 0 24px rgba(245,166,56,.7)}
+.hero h1{font-weight:700;letter-spacing:.14em;background:linear-gradient(100deg,#fff1cf 0%,#f5a638 45%,#e8553a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.rule::before,.rule::after{background:linear-gradient(90deg,transparent,var(--acc))}.rule::after{transform:scaleX(-1)}
+.tag{color:var(--mut);font-weight:400}
+.cta{background:linear-gradient(100deg,#f5a638,#e8553a);color:#1a0d05;font-weight:600;letter-spacing:.03em;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 10px 30px rgba(232,85,58,.38)}
+.stat,.fcard,.tile,.bc,.wopt,.wcard{background:var(--card);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.stat b{background:linear-gradient(120deg,#fff1cf,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.fcard h2,.wopt h2{letter-spacing:.04em}
+.fcard.main{border:1px solid rgba(245,166,56,.55);background:linear-gradient(135deg,rgba(245,166,56,.14),rgba(110,80,220,.12)),var(--card);box-shadow:0 0 0 1px rgba(245,166,56,.15),0 14px 40px rgba(0,0,0,.45)}
+.fcard.main:hover,.fcard[onclick]:hover,button.tile:hover,.wopt:hover,.wcard:hover{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 14px 36px rgba(245,166,56,.18)}
+.fcard[onclick]{cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}.fcard[onclick]:hover{transform:translateY(-4px)}
+.fcard.soon{opacity:.5;border-style:dashed;box-shadow:none}
+.chips span{background:rgba(255,255,255,.04);border-color:var(--line)}
+select,input,.btn{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+input[type=range]{accent-color:var(--acc)}
+.map{border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 120% at 50% 0%,#12203a,var(--sea));box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.land{fill:var(--land);stroke:rgba(255,255,255,.12)}
+.hit{fill:var(--acc);stroke:#fff3d6;stroke-width:.6}.hit:hover{filter:drop-shadow(0 0 5px var(--acc))}
+.bc.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 10px 30px rgba(245,166,56,.18)}
+.bc dt{color:var(--acc)}
+.wopt .ic{filter:drop-shadow(0 6px 14px rgba(245,166,56,.35))}
+.foot{letter-spacing:.06em}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero,.stat,.fcard,.wopt{animation:rise .7s both}.stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}.fcard:nth-child(2){animation-delay:.1s}.fcard:nth-child(3){animation-delay:.18s}.fcard:nth-child(4){animation-delay:.26s}
+@media(prefers-reduced-motion:reduce){body::before,.hero,.stat,.fcard,.wopt{animation:none}}
+/* ===== Background v2: midnight sky + ember horizon ===== */
+body::before{inset:0;z-index:-2;filter:none;transform:none;background:radial-gradient(120% 55% at 50% 112%,rgba(232,85,58,.36),rgba(150,38,30,.12) 48%,transparent 72%),radial-gradient(80% 50% at 50% -12%,rgba(45,75,160,.32),transparent 70%),linear-gradient(180deg,#060912 0%,#0a0d1b 55%,#130b12 100%);animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.8}to{opacity:1}}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 33% 62%,#ffe9c2,transparent),radial-gradient(1.4px 1.4px at 58% 28%,#fff,transparent),radial-gradient(1px 1px at 76% 74%,#cfe0ff,transparent),radial-gradient(1.2px 1.2px at 90% 12%,#fff,transparent),radial-gradient(1px 1px at 22% 88%,#ffd9a0,transparent),radial-gradient(1px 1px at 68% 46%,#fff,transparent),radial-gradient(1.3px 1.3px at 45% 8%,#fff,transparent);background-size:420px 420px;opacity:.55;animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:.7}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+/* active selections */
+.sel{border-color:#3fb0d8!important;background:rgba(63,176,216,.16)!important;color:#e3f6ff!important;box-shadow:0 0 0 1px #3fb0d8}
+label:has(.sel){color:#7fd0ee}
 </style></head><body>
 <div id="bg"></div>
 <header><h1>Chronicle of Wars</h1><p>An atlas of history’s conflicts</p></header>
@@ -83,7 +129,7 @@ body{background-image:radial-gradient(circle at 15% 0%,rgba(163,42,31,.08),trans
    <div class="chips"><span>World map</span><span>Country &amp; continent</span><span>100-year ranges</span><span>Casualty ranking</span><span>Wikipedia links</span></div></div>
    <span class="go">Open the atlas →</span>
   </button>
-  <div class="fcard soon"><div class="ic">🛡</div><h2>Coming soon</h2><p>Space reserved for a future section.</p></div>
+  <button class="fcard" onclick="go('weaponry')" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><div class="ic"><svg width="72" height="46" viewBox="0 0 72 46" role="img" aria-label="Cannon"><g transform="rotate(-14 30 20)"><rect x="8" y="13" width="42" height="13" rx="4" fill="#6c7480" stroke="#2b2f36" stroke-width="1.5"/><rect x="47" y="10" width="7" height="19" rx="2" fill="#59606b" stroke="#2b2f36" stroke-width="1.5"/><rect x="22" y="11" width="3" height="17" fill="#59606b"/><circle cx="8" cy="19.5" r="6" fill="#59606b" stroke="#2b2f36" stroke-width="1.5"/></g><circle cx="26" cy="34" r="10" fill="none" stroke="#8a5a2b" stroke-width="3"/><circle cx="26" cy="34" r="2.5" fill="#8a5a2b"/><path d="M26 24V44M16 34H36M19 27L33 41M33 27L19 41" stroke="#8a5a2b" stroke-width="1.5"/><path d="M8 44H44" stroke="#8a5a2b" stroke-width="2"/><circle cx="58" cy="40" r="4.5" fill="#3a3f47" stroke="#2b2f36"/><circle cx="67" cy="41" r="4.5" fill="#3a3f47" stroke="#2b2f36"/></svg></div><h2>Weaponry</h2><p>Explore ancient, medieval and modern weapons.</p></button>
   <div class="fcard soon"><div class="ic">📜</div><h2>Coming soon</h2><p>Space reserved for a future section.</p></div>
   <div class="fcard soon"><div class="ic">🧭</div><h2>Coming soon</h2><p>Space reserved for a future section.</p></div>
  </div>
@@ -106,6 +152,37 @@ body{background-image:radial-gradient(circle at 15% 0%,rgba(163,42,31,.08),trans
  <div class="cards" id="cards"></div>
  <p class="note">Dataset: a curated starter set of notable battles. Casualty figures are historians’ estimates and vary by source. Each country has its own dataset in the <code>DATA</code> block of the page source.</p>
 </section>
+<section id="weaponry" class="hide">
+ <div class="wp">
+  <button class="btn back" onclick="wreset();go('')">← Home</button>
+  <div id="wmain"><h1>Weaponry</h1>
+  <p>Choose an age to explore its weapons.</p>
+  <div class="wopts">
+   <button class="wopt" onclick="wera('Ancient')"><div class="ic">🏹</div><h2>Ancient Weapons</h2><span>Spears, bows, swords and siege engines</span></button>
+   <button class="wopt" onclick="wera('Medieval')"><div class="ic"><svg width="64" height="76" viewBox="0 0 64 76" role="img" aria-label="Medieval heater shield"><defs><clipPath id="shc"><path d="M5 5H59V34C59 54 45 66 32 72C19 66 5 54 5 34Z"/></clipPath></defs><g clip-path="url(#shc)"><rect width="64" height="76" fill="#9b2226"/><rect x="32" y="0" width="32" height="38" fill="#1d3557"/><rect x="0" y="38" width="32" height="38" fill="#1d3557"/><rect x="27" y="0" width="10" height="76" fill="#e9c46a"/><rect x="0" y="28" width="64" height="10" fill="#e9c46a"/><circle cx="32" cy="33" r="7" fill="#b8860b" stroke="#6b4e0a" stroke-width="1.5"/></g><path d="M5 5H59V34C59 54 45 66 32 72C19 66 5 54 5 34Z" fill="none" stroke="#c9a227" stroke-width="3" stroke-linejoin="round"/><path d="M5 5H59V34C59 54 45 66 32 72C19 66 5 54 5 34Z" fill="none" stroke="#3a2a05" stroke-width="1" stroke-linejoin="round"/></svg></div><h2>Medieval Weapons</h2><span>Longswords, crossbows, armour and trebuchets</span></button>
+   <button class="wopt" onclick="document.getElementById('wnote').textContent='Modern weapons: details coming soon.'"><div class="ic">🚀</div><h2>Modern Weapons</h2><span>Firearms, artillery, armour and aircraft</span></button>
+  </div>
+  <p class="note" id="wnote"></p></div>
+  <div id="wsub" class="hide" style="width:100%;text-align:center">
+   <button class="btn" onclick="wreset()" style="float:left">← Weapon ages</button>
+   <h1 id="wsh" style="clear:both;padding-top:8px"></h1><p style="color:var(--mut);margin:6px 0 0">Choose a category.</p>
+   <div class="wopts" id="wsopts" style="margin-left:auto;margin-right:auto"></div>
+   <p class="note" id="wsn"></p>
+  </div>
+  <script>
+  (function(){var g=function(i){return document.getElementById(i)};
+  var C=[['🗡','Close Combat Weapons','Swords, axes, spears and maces'],['🏹','Long Range Weapons','Bows, javelins, slings and crossbows'],['🛡','Defensive Weapons','Shields, helmets and armour'],['🏰','Siege Machines','Catapults, rams and siege towers'],['⚓','Naval Weapons','Rams, fire ships and boarding gear']];
+  window.wera=function(n){g('wmain').classList.add('hide');g('wsub').classList.remove('hide');g('wsh').textContent=n+' Weapons';g('wsn').textContent='';var o=g('wsopts');o.innerHTML='';
+   C.forEach(function(c){var b=document.createElement('button');b.className='wopt';b.innerHTML='<div class="ic">'+c[0]+'</div><h2>'+c[1]+'</h2><span>'+c[2]+'</span>';b.addEventListener('click',function(){g('wsn').textContent=n+' – '+c[1]+': details coming soon.'});o.appendChild(b)})};
+  window.wreset=function(){g('wsub').classList.add('hide');g('wmain').classList.remove('hide');g('wnote').textContent=''};
+  })();
+  </script>
+ </div>
+</section>
+<script>
+(function(){var ids=['cs','ct','cp','yi','sq'];function mark(){ids.forEach(function(i){var e=document.getElementById(i);if(e)e.classList.toggle('sel',e.value.trim()!=='')})}
+ids.forEach(function(i){var e=document.getElementById(i);if(e){e.addEventListener('input',mark);e.addEventListener('change',mark)}});setInterval(mark,300);mark()})();
+</script>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/dist/echarts.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
@@ -1049,6 +1126,62 @@ O('Tunisia','Conquest of Tunis (1574)',1574,0,10.18,36.8,'Ottoman Empire','Ottom
 O('Iraq','Siege of Baghdad (1638)',1638,0,44.4,33.3,'Ottoman Empire','Ottomans vs Safavid Persia','Baghdad, Iraq','Murad IV recaptured Baghdad for good.',XM,'November–December 1638');
 O('Greece','Siege of Candia (1648)',1648,1669,25.14,35.34,'Ottoman Empire','Ottomans vs Venice','Heraklion, Crete','One of history’s longest sieges ended with Crete under Ottoman rule.',XS,'1648–27 September 1669');
 O('Austria','Battle of Vienna (1683)',1683,0,16.37,48.21,'Holy League','Ottomans vs Habsburgs, Poland-Lithuania','Kahlenberg, Vienna, Austria','Ottoman defeat marked the turning point of expansion into Europe.',XH,'12 September 1683');
+// ===== Ottoman battles, full timeline =====
+const Y1='Rise of the Ottoman Empire (1299–1453)',Y2='Ottoman expansion and imperial peak (1453–1600)',Y3='Ottoman wars of the seventeenth century (1600–1699)',Y4='Ottoman wars of the eighteenth century (1700–1799)',Y5='Ottoman wars of the nineteenth century (1800–1899)',Y6='Ottoman wars of the twentieth century (1900–1922)';
+const P=(c,n,y,e,lo,la,v,p,pl,r,x)=>add(c,R(n,y,e,lo,la,v,p,pl,'',0,0,r,'Context: '+x+'.',''));
+P('Turkey','Battle of Bapheus (Koyunhisar)',1302,0,29.9,40.75,'Ottoman Empire','Ottomans vs Byzantine Empire','Near Nicomedia, Turkey','Osman I defeated a Byzantine force, the first major Ottoman victory.',Y1);
+P('Turkey','Battle of Dimbos',1303,0,29.8,40.7,'Ottoman Empire','Ottomans vs Byzantine Empire','Near Nicomedia, Turkey','Ottoman forces defeated a Byzantine army in Bithynia.',Y1);
+P('Turkey','Battle of Pelekanon',1329,0,29.45,40.8,'Ottoman Empire','Ottomans vs Byzantine Empire','Near Gebze, Turkey','Orhan defeated Andronikos III; Nicaea and Nicomedia soon fell.',Y1);
+P('Turkey','Battle of Sırpsındığı',1364,0,26.4,41.6,'Ottoman Empire','Ottomans vs Bulgarian and Serbian forces','Near the Maritsa, Thrace','Ottomans routed a Balkan force near Edirne.',Y1);
+P('Serbia','Battle of Pločnik',1387,0,21.7,43.2,'Serbian-Bosnian forces','Ottomans vs Serbia and Bosnia','Pločnik, Serbia','Ottoman raiding force defeated, a rare Balkan victory.',Y1);
+P('Bosnia and Herz.','Battle of Bileća',1388,0,18.43,42.87,'Kingdom of Bosnia','Ottomans vs Kingdom of Bosnia','Bileća, Bosnia and Herzegovina','Bosnian forces destroyed an Ottoman army.',Y1);
+P('Romania','Battle of Rovine',1395,0,24.8,44.6,'Disputed','Ottomans vs Wallachia','Rovine, Wallachia','Mircea the Elder resisted Bayezid I.',Y1);
+P('Greece','Battle of Zonchio',1499,0,21.7,36.9,'Ottoman Empire','Ottomans vs Venetian Republic','Off Pylos, Greece','Ottoman fleet beat the Venetians in a naval clash.',Y2);
+P('Greece','Battle of Modon',1500,0,21.7,36.8,'Ottoman Empire','Ottomans vs Venetian Republic','Methoni, Greece','Bayezid II captured the key Venetian port.',Y2);
+P('Turkey','Battle of Çıldır',1578,0,43.2,41.1,'Ottoman Empire','Ottomans vs Safavid Empire','Çıldır, Turkey','Ottomans won in the Caucasus, gaining Georgian lands.',Y2);
+P('Croatia','Battle of Sisak',1593,0,16.37,45.48,'Habsburg forces','Ottomans vs Habsburgs and Croatians','Sisak, Croatia','Habsburg victory started the Long Turkish War.',Y2);
+P('Hungary','Battle of Mezőkeresztes',1596,0,20.6,47.8,'Ottoman Empire','Ottomans vs Habsburgs','Mezőkeresztes, Hungary','Ottoman win in the Long War despite heavy losses.',Y2);
+P('Romania','Battle of Cecora',1620,0,27.4,47.0,'Ottoman Empire','Ottomans vs Polish–Lithuanian Commonwealth','Țuțora, Moldavia','Polish army defeated, its commander Żółkiewski killed.',Y3);
+P('Ukraine','Battle of Khotyn (1621)',1621,0,26.49,48.51,'Polish–Lithuanian Commonwealth','Ottomans vs Polish–Lithuanian Commonwealth and Cossacks','Khotyn, Ukraine','Defenders held the fortress and Osman II withdrew.',Y3);
+P('Turkey','Battle of the Dardanelles',1656,0,26.4,40.1,'Venetian Republic','Ottomans vs Venetian Republic','Dardanelles, Turkey','Venice defeated the Ottoman fleet in the strait.',Y3);
+P('Slovakia','Battle of Levice',1663,0,18.6,48.2,'','Ottomans vs Habsburgs','Levice, Slovakia','Fighting in the Ottoman–Habsburg war of 1663–1664.',Y3);
+P('Hungary','Battle of Saint Gotthard',1664,0,16.27,47.0,'Habsburg forces','Ottomans vs Habsburgs and allies','Szentgotthárd, Hungary','Allied army stopped the Ottoman advance on Vienna.',Y3);
+P('Ukraine','Battle of Khotyn (1673)',1673,0,26.49,48.51,'Polish–Lithuanian Commonwealth','Ottomans vs Polish–Lithuanian Commonwealth','Khotyn, Ukraine','Sobieski defeated the Ottomans, aiding his rise to king.',Y3);
+P('Ukraine','Battle of Żurawno',1676,0,24.3,49.0,'Disputed','Ottomans vs Polish–Lithuanian Commonwealth','Żurawno, Ukraine','Ended in a treaty where Poland ceded parts of Podolia.',Y3);
+P('Hungary','Battle of Mohács (1687)',1687,0,18.68,45.99,'Habsburg forces','Ottomans vs Habsburgs and Holy League','Mohács, Hungary','Revenge for 1526, leading to Habsburg control of Hungary.',Y3);
+P('Serbia','Battle of Zenta',1697,0,20.08,45.9,'Habsburg forces','Ottomans vs Habsburgs','Zenta, Serbia','Prince Eugene’s victory led to the Treaty of Karlowitz.',Y3);
+P('Romania','Battle of the Pruth',1711,0,28.2,46.2,'Ottoman Empire','Ottomans vs Russian Empire','Pruth River, Moldavia','Peter the Great’s army was surrounded and forced to make peace.',Y4);
+P('Serbia','Battle of Petrovaradin',1716,0,19.87,45.25,'Habsburg Monarchy','Ottomans vs Habsburg Monarchy','Petrovaradin, Serbia','Prince Eugene defeated the Grand Vizier.',Y4);
+P('Serbia','Battle of Belgrade (1717)',1717,0,20.46,44.82,'Habsburg Monarchy','Ottomans vs Habsburg Monarchy','Belgrade, Serbia','Habsburgs captured Belgrade.',Y4);
+P('Serbia','Battle of Grocka',1739,0,20.72,44.67,'Ottoman Empire','Ottomans vs Habsburg Monarchy','Grocka, Serbia','Ottoman win led to the return of Belgrade.',Y4);
+P('Romania','Russo–Ottoman War (1768–1774)',1768,1774,27.0,45.5,'Russian Empire','Ottomans vs Russian Empire','Danubian principalities','Russia won decisively; the war ended with the Treaty of Küçük Kaynarca.',Y4);
+P('Turkey','Battle of Chesma',1770,0,26.3,38.35,'Russian Empire','Ottomans vs Russian Empire','Çeşme Bay, Turkey','Russia destroyed the Ottoman fleet.',Y4);
+P('Moldova','Battle of Kagul',1770,0,28.2,45.9,'Russian Empire','Ottomans vs Russian Empire','Kagul, Moldavia','Rumyantsev defeated a much larger Ottoman army.',Y4);
+P('Ukraine','Russo–Ottoman War (1787–1792)',1787,1792,31.55,46.63,'Russian Empire and Austria','Ottomans vs Russian Empire and Austria','Black Sea north coast','Russia confirmed its hold on the Black Sea coast.',Y4);
+P('Romania','Battle of Focșani',1789,0,27.18,45.7,'Russia and Austria','Ottomans vs Russia and Austria','Focșani, Moldavia','Allied victory over an Ottoman army.',Y4);
+P('Romania','Battle of Rymnik',1789,0,27.3,45.4,'Russia and Austria','Ottomans vs Russia and Austria','Rymnik, Wallachia','Suvorov won a decisive allied victory.',Y4);
+P('Greece','Battle of Athos',1807,0,24.0,40.0,'Russian Empire','Ottomans vs Russian Empire','Aegean Sea, off Mount Athos','Russian squadron defeated the Ottoman fleet.',Y5);
+P('Greece','Greek War of Independence (1821–1829)',1821,1829,22.0,37.5,'Greek revolutionaries','Ottomans vs Greek revolutionaries','Greece','Greece won independence with European backing.',Y5);
+P('Greece','Battle of Navarino',1827,0,21.68,36.9,'Allied naval forces','Ottomans and Egypt vs Britain, France and Russia','Navarino Bay, Greece','Allied fleet destroyed the Ottoman-Egyptian fleet.',Y5);
+P('Turkey','Battle of Konya',1832,0,32.48,37.87,'Egyptian forces','Ottomans vs Egypt (Muhammad Ali)','Konya, Turkey','Ibrahim Pasha won and the Grand Vizier was captured.',Y5);
+P('Turkey','Battle of Sinop',1853,0,35.15,42.03,'Russian Empire','Ottomans vs Russian Empire','Sinop, Turkey','Russian fleet destroyed the Ottoman squadron, helping start the Crimean War.',Y5);
+P('Ukraine','Siege of Sevastopol (1854–1855)',1854,1855,33.52,44.6,'Allies (Britain, France, Ottomans, Sardinia)','Ottomans, Britain, France vs Russian Empire','Sevastopol, Crimea','Allies captured the city in the Crimean War.',Y5);
+P('Bulgaria','Battle of Shipka',1877,0,25.32,42.75,'Russia and Bulgarian volunteers','Ottomans vs Russia and Bulgarians','Shipka Pass, Bulgaria','Defenders held the pass against Ottoman assaults.',Y5);
+P('Bulgaria','Battle of Plevna',1877,0,24.62,43.41,'Russia and Romania','Ottomans vs Russia and Romania','Pleven, Bulgaria','Osman Pasha’s defence ended in surrender after a long siege.',Y5);
+P('Armenia','Battle of Aladzha',1877,0,44.0,40.6,'Russian Empire','Ottomans vs Russian Empire','Aladzha Dagh, Caucasus','Russian victory on the Caucasus front.',Y5);
+P('Libya','Italo–Turkish War (1911–1912)',1911,1912,13.19,32.89,'Italy','Ottomans vs Italy','Tripolitania and Cyrenaica, Libya','Italy annexed Libya and the Dodecanese.',Y6);
+P('Turkey','First Balkan War (1912–1913)',1912,1913,26.55,41.67,'Balkan League','Ottomans vs Bulgaria, Serbia, Greece, Montenegro','Thrace and Macedonia','Ottomans lost nearly all of their European territory.',Y6);
+P('Turkey','Second Balkan War (1913)',1913,0,26.55,41.67,'Ottoman Empire regained Edirne','Ottomans vs Bulgaria (in the wider war)','Thrace, Edirne','Ottomans retook Edirne from Bulgaria.',Y6);
+P('Turkey','Battle of Sarikamish',1914,1915,42.58,40.33,'Russian Empire','Ottomans vs Russian Empire','Sarıkamış, Turkey','Ottoman winter offensive in the Caucasus failed.',Y6);
+P('Turkey','Gallipoli campaign',1915,1916,26.3,40.2,'Ottoman Empire','Ottomans vs Britain, France, Anzac forces','Gallipoli Peninsula, Turkey','Allies failed to open the Dardanelles.',Y6);
+P('Iraq','Siege of Kut',1915,1916,46.04,32.5,'Ottoman Empire','Ottomans vs Britain','Kut al-Amara, Iraq','British garrison surrendered.',Y6);
+P('Turkey','Battle of Erzincan',1916,0,39.5,39.75,'Russian Empire','Ottomans vs Russian Empire','Erzincan, Turkey','Russian forces advanced in eastern Anatolia.',Y6);
+P('Palestine','Battle of Gaza',1917,0,34.45,31.5,'Ottoman victory (April); British (Oct–Nov)','Ottomans vs Britain','Gaza, Palestine','Gaza was held in the first battles and fell to Britain by November.',Y6);
+P('Israel','Battle of Megiddo',1918,0,35.18,32.58,'British-led forces','Ottomans vs Britain and allies','Megiddo, Palestine','Decisive British victory that destroyed Ottoman armies in Palestine.',Y6);
+P('Azerbaijan','Battle of Baku',1918,0,49.87,40.4,'Ottoman Empire and Azerbaijan','Ottomans vs Allied and local forces','Baku, Azerbaijan','Ottomans took the oil city.',Y6);
+P('Turkey','Turkish War of Independence (1919–1922)',1919,1922,32.8,39.9,'Turkish nationalists','Turkish nationalists vs Greece and Allied powers','Anatolia','Led to the Republic of Turkey.',Y6);
+P('Turkey','Battle of Sakarya',1921,0,32.1,39.6,'Turkish nationalists','Turkey vs Greece','Sakarya River, Turkey','Turkish victory halted the Greek advance.',Y6);
+P('Turkey','Battle of Dumlupınar',1922,0,30.0,38.85,'Turkish nationalists','Turkey vs Greece','Dumlupınar, Turkey','Final Turkish offensive that ended the Greek campaign.',Y6);
 const B=[];Object.keys(DATA).forEach(c=>DATA[c].forEach(o=>B.push([o.name,o.year,o.end||0,c,o.lon,o.lat,o.victor,o.nations,o.casualties,o.equipment,o.reason,o.place,0,o.cas||0,o.when||'',o.note||''])));
 // ---- Era backgrounds: weapons and technology of each period (drawn as inline SVG) ----
 const K='#2a1c14';
@@ -1120,7 +1253,7 @@ const $=id=>document.getElementById(id),cs=$('cs'),ct=$('ct'),cp=$('cp'),yi=$('y
 const fy=y=>y<0?-y+' BCE':y+' CE';
 const yrs=b=>b[14]||(b[2]?fy(b[1])+' – '+fy(b[2]):fy(b[1]));
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const HL=()=>matchMedia('(prefers-color-scheme: dark)').matches?'#7a3a2e':'#e3b3a6';
+const HL=()=>'#1f6f93';
 const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
 const ALIAS={czechia:['czechrep','czechrepublic'],unitedstates:['unitedstatesofamerica','usa'],unitedkingdom:['uk'],russia:['russianfederation'],turkey:['turkiye']};
 const CONT={Greece:'Europe',Italy:'Europe',Germany:'Europe',France:'Europe',Spain:'Europe',Czechia:'Europe',Belgium:'Europe',Russia:'Europe','United Kingdom':'Europe',India:'Asia',Iraq:'Asia',Lebanon:'Asia',Palestine:'Asia',Syria:'Asia',Iran:'Asia',Egypt:'Africa',Tajikistan:'Asia',Uzbekistan:'Asia',Pakistan:'Asia',Cyprus:'Asia',Algeria:'Africa',Libya:'Africa',Israel:'Asia',Yemen:'Asia',Switzerland:'Europe',Austria:'Europe',Hungary:'Europe',Croatia:'Europe',Morocco:'Africa',Bulgaria:'Europe',Armenia:'Asia',Netherlands:'Europe',Romania:'Europe',Serbia:'Europe',Slovenia:'Europe',Denmark:'Europe',Norway:'Europe',Canada:'North America',Guadeloupe:'North America',Peru:'South America',Chile:'South America',Colombia:'South America',Venezuela:'South America',Ecuador:'South America',Mexico:'North America',Cuba:'North America',Guatemala:'North America',Haiti:'North America',"New Zealand":'Oceania',Kenya:'Africa',Ghana:'Africa',"South Africa":'Africa',Sudan:'Africa',Angola:'Africa',Afghanistan:'Asia',Luxembourg:'Europe',Myanmar:'Asia',Malaysia:'Asia',Singapore:'Asia',Philippines:'Asia',Indonesia:'Asia',Mongolia:'Asia',China:'Asia',Japan:'Asia',Australia:'Oceania',Vietnam:'Asia',"Solomon Islands":'Oceania',"Papua New Guinea":'Oceania',Kiribati:'Oceania',"Marshall Islands":'Oceania',Palau:'Oceania',Belarus:'Europe',Lithuania:'Europe',Latvia:'Europe',Estonia:'Europe',Ukraine:'Europe',Poland:'Europe',Slovakia:'Europe',Moldova:'Europe',Jordan:'Asia',Japan:'Asia',Vietnam:'Asia',Tunisia:'Africa'};
@@ -1181,7 +1314,7 @@ function draw(c,scope,hits,fit){
   series:[
    ...(KOK?[]:[{type:'custom',coordinateSystem:'geo',z:1,data:[{name:INDIA,value:[77,34]}],renderItem:(p,api)=>({type:'polygon',shape:{points:KM.map(q=>api.coord(q))},style:{fill:isIn?hl:land,stroke:isIn?hl:land,lineWidth:1}})}]),
    {type:'scatter',coordinateSystem:'geo',symbolSize:7,itemStyle:{color:css('--mut'),opacity:.6},data:[]},
-   {type:'scatter',coordinateSystem:'geo',symbolSize:symFn,cursor:'pointer',itemStyle:{color:css('--acc')},label:{show:false},data:hits.map(pt)}]},true)}
+   {type:'scatter',coordinateSystem:'geo',symbolSize:symFn,cursor:'pointer',itemStyle:{color:'#ff3b3b',borderColor:'#ffffff',borderWidth:1.5,shadowBlur:8,shadowColor:'rgba(255,59,59,.8)'},label:{show:false},data:hits.map(pt)}]},true)}
 function cardHtml(b){return `<article class="bc" id="b${B.indexOf(b)}"><h3>${b[0]}</h3><dl>
  <dt>Year</dt><dd>${yrs(b)}</dd><dt>Place</dt><dd>${b[11]}, ${b[3]}</dd><dt>Nations involved</dt><dd>${b[7]}</dd>
  <dt>Victor</dt><dd>${b[6]}</dd><dt>Casualties</dt><dd>${b[8]}</dd><dt>Equipment used &amp; lost</dt><dd>${b[9]}</dd><dt>Reason</dt><dd>${b[10]}</dd>${b[15]?'<dt>Aftermath &amp; source</dt><dd>'+b[15]+'</dd>':''}</dl><a class="wk" href="${wk(b)}" target="_blank" rel="noopener noreferrer">Read about this battle on Wikipedia ↗</a></article>`}
@@ -1225,8 +1358,8 @@ $('zi').onclick=()=>zoomBy(1.4);$('zo').onclick=()=>zoomBy(1/1.4);
 $('rs').onclick=()=>{cs.value='';ct.value='';cp.value='';yi.value='';$('sq').value='';render()};
 window.addEventListener('resize',()=>chart&&chart.resize());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!$('battles').classList.contains('hide'))render()});
-function go(v){document.querySelector('header').classList.toggle('hide',v!=='battles');if(v!=='battles')$('bg').classList.remove('on');$('home').classList.toggle('hide',v==='battles');$('battles').classList.toggle('hide',v!=='battles');location.hash=v;if(v==='battles')render()}
-function route(){go(location.hash==='#battles'?'battles':'')}
+function go(v){document.querySelector('header').classList.toggle('hide',v!=='battles');if(v!=='battles')$('bg').classList.remove('on');$('home').classList.toggle('hide',v!=='');$('battles').classList.toggle('hide',v!=='battles');$('weaponry').classList.toggle('hide',v!=='weaponry');location.hash=v;if(v==='battles')render()}
+function route(){go(location.hash==='#battles'?'battles':location.hash==='#weaponry'?'weaponry':'')}
 $('stb').textContent=B.length.toLocaleString();$('stc').textContent=new Set(B.map(b=>b[3])).size;$('sty').textContent=fy(Math.min(...B.map(b=>b[1])))+' – '+fy(Math.max(...B.map(b=>b[1])));
 window.addEventListener('hashchange',route);route();
 // ===== Battle search =====
