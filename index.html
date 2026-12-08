@@ -105,6 +105,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 /* active selections */
 .sel{border-color:#3fb0d8!important;background:rgba(63,176,216,.16)!important;color:#e3f6ff!important;box-shadow:0 0 0 1px #3fb0d8}
 label:has(.sel){color:#7fd0ee}
+.pb{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.pbh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.pbh select{min-width:0;flex:1 1 220px;padding:6px 8px}.pbl{min-height:1.4em;font-weight:500;margin:6px 0 4px}.pbk{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--mut)}.pbk i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.map{position:relative}.pbo{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}.pbf{position:absolute;left:0;top:0;transform-origin:4px 32px;transition-property:transform,opacity;transition-timing-function:ease-in-out;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65))}
+@keyframes pbshake{0%,100%{rotate:0deg}25%{rotate:-12deg}75%{rotate:12deg}}.pbs{animation:pbshake .18s linear infinite}
+.pbb{position:absolute;font-size:34px;transform:translate(-50%,-60%);animation:pbburst .9s ease-out forwards;filter:drop-shadow(0 0 8px #ffb703)}@keyframes pbburst{from{transform:translate(-50%,-60%) scale(.4);opacity:1}to{transform:translate(-50%,-60%) scale(2.2);opacity:0}}
+.pbf{width:34px;height:36px;transform-origin:4px 34px}.pbf .pl{position:absolute;left:3px;top:2px;width:3px;height:34px;background:#e8e0d0;border-radius:2px}.pbf .fw{position:absolute;left:6px;top:3px;transform-origin:0 50%;animation:pbwave 1s ease-in-out infinite alternate}@keyframes pbwave{from{transform:skewY(-5deg) scaleX(1)}to{transform:skewY(5deg) scaleX(.93)}}
+.pbt{position:absolute;height:3px;margin-top:-1px;background:repeating-linear-gradient(90deg,#e63946 0 8px,transparent 8px 13px);transform-origin:0 50%;opacity:.85;filter:drop-shadow(0 0 3px #e63946)}
+#pbq{flex:1 1 200px;min-width:0;padding:6px 8px}
+.pbc{position:absolute;left:0;top:0;width:44px;height:30px;transform-origin:22px 15px;transition-property:transform,opacity;transition-timing-function:ease-in-out;opacity:0}
+.mf{display:block;animation:pbwave2 1s ease-in-out infinite alternate;transform-origin:0 50%}@keyframes pbwave2{from{transform:skewY(-6deg)}to{transform:skewY(6deg)}}
+.pmk{position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap}.pmk .psk{display:inline-block;vertical-align:middle;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}.pmk .pmf{display:none;vertical-align:middle;margin-left:1px}.pmk .ft{display:none;font:600 10px system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.7);padding:1px 4px;border-radius:3px;margin-top:2px;width:max-content}
+.pbk svg{vertical-align:-3px;margin-right:4px}
+.pbc{width:60px;height:60px;transform-origin:30px 30px}.pcf{position:absolute;left:30px;top:23px;width:20px;height:13px;transform-origin:0 50%}
+.pbu{position:absolute;left:0;top:0;width:26px;height:17px;transform-origin:50% 50%;transition-property:transform,opacity;transition-timing-function:ease-in-out;opacity:0}
+.pba{height:12px;margin-top:-5px;opacity:.82;border-radius:6px 0 0 6px;filter:drop-shadow(0 0 4px rgba(0,0,0,.45))}.pba::after{content:"";position:absolute;right:-16px;top:-7px;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:20px solid currentColor}
+#pmap{width:100%;height:min(62vw,560px);min-height:360px}
 </style></head><body>
 <div id="bg"></div>
 <header><h1>Chronicle of Wars</h1><p>An atlas of history’s conflicts</p></header>
@@ -130,7 +145,7 @@ label:has(.sel){color:#7fd0ee}
    <span class="go">Open the atlas →</span>
   </button>
   <button class="fcard" onclick="go('weaponry')" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><div class="ic"><svg width="72" height="46" viewBox="0 0 72 46" role="img" aria-label="Cannon"><g transform="rotate(-14 30 20)"><rect x="8" y="13" width="42" height="13" rx="4" fill="#6c7480" stroke="#2b2f36" stroke-width="1.5"/><rect x="47" y="10" width="7" height="19" rx="2" fill="#59606b" stroke="#2b2f36" stroke-width="1.5"/><rect x="22" y="11" width="3" height="17" fill="#59606b"/><circle cx="8" cy="19.5" r="6" fill="#59606b" stroke="#2b2f36" stroke-width="1.5"/></g><circle cx="26" cy="34" r="10" fill="none" stroke="#8a5a2b" stroke-width="3"/><circle cx="26" cy="34" r="2.5" fill="#8a5a2b"/><path d="M26 24V44M16 34H36M19 27L33 41M33 27L19 41" stroke="#8a5a2b" stroke-width="1.5"/><path d="M8 44H44" stroke="#8a5a2b" stroke-width="2"/><circle cx="58" cy="40" r="4.5" fill="#3a3f47" stroke="#2b2f36"/><circle cx="67" cy="41" r="4.5" fill="#3a3f47" stroke="#2b2f36"/></svg></div><h2>Weaponry</h2><p>Explore ancient, medieval and modern weapons.</p></button>
-  <div class="fcard soon"><div class="ic">📜</div><h2>Coming soon</h2><p>Space reserved for a future section.</p></div>
+  <button class="fcard" onclick="go('playback')" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><div class="ic"><svg width="64" height="44" viewBox="0 0 64 44"><path d="M4 8h30M4 20h40" stroke="#e63946" stroke-width="5" stroke-linecap="round"/><path d="M32 1l12 7-12 7zM42 13l12 7-12 7z" fill="#e63946"/><path d="M60 36H28" stroke="#2d7ff9" stroke-width="5" stroke-linecap="round"/><path d="M30 29l-12 7 12 7z" fill="#2d7ff9"/></svg></div><h2>War playback</h2><p>Watch wars unfold: flags advance and push each other back.</p></button>
   <div class="fcard soon"><div class="ic">🧭</div><h2>Coming soon</h2><p>Space reserved for a future section.</p></div>
  </div>
  <p class="foot">A growing, curated atlas. Casualty figures are historians’ estimates and differ between sources.</p>
@@ -151,6 +166,13 @@ label:has(.sel){color:#7fd0ee}
  <div id="status"></div>
  <div class="cards" id="cards"></div>
  <p class="note">Dataset: a curated starter set of notable battles. Casualty figures are historians’ estimates and vary by source. Each country has its own dataset in the <code>DATA</code> block of the page source.</p>
+</section>
+<section id="playback" class="hide">
+ <button class="btn back" onclick="go('')">← Home</button>
+ <h1 style="margin:4px 0">War playback</h1>
+ <p class="note">Pick a war and press play: the invader’s flags advance, meet resistance, and land is won, lost and retaken.</p>
+ <div id="pb" class="pb"><div class="pbh"><b>War playback</b><input type="search" id="pbq" list="pbd2" placeholder="Search a battle or war…" autocomplete="off" aria-label="Search a battle or war to play"><datalist id="pbd2"></datalist><select id="pbw" aria-label="Choose a war"></select><button class="btn" id="pbp">▶ Play</button><button class="btn" id="pbr">Reset</button><select id="pbv" aria-label="Speed"><option value="1500">Slow</option><option value="900" selected>Normal</option><option value="400">Fast</option></select></div><input type="range" id="pbs" min="0" max="0" value="0" style="width:100%" aria-label="Playback position"><div id="pbl" class="pbl">Choose a war, then press play.</div><div class="pbk"><span><i style="background:#e63946"></i><span id="pbi">Invader</span> wins</span><span><i style="background:#2d7ff9"></i><span id="pbd">Defender</span> wins</span><span><i style="background:#9aa0b4"></i>Inconclusive</span></div></div>
+ <div class="map"><div id="pmap"></div><div class="zc"><button class="btn" id="pzi" title="Zoom in">+</button><button class="btn" id="pzo" title="Zoom out">−</button></div></div>
 </section>
 <section id="weaponry" class="hide">
  <div class="wp">
@@ -1182,6 +1204,144 @@ P('Azerbaijan','Battle of Baku',1918,0,49.87,40.4,'Ottoman Empire and Azerbaijan
 P('Turkey','Turkish War of Independence (1919–1922)',1919,1922,32.8,39.9,'Turkish nationalists','Turkish nationalists vs Greece and Allied powers','Anatolia','Led to the Republic of Turkey.',Y6);
 P('Turkey','Battle of Sakarya',1921,0,32.1,39.6,'Turkish nationalists','Turkey vs Greece','Sakarya River, Turkey','Turkish victory halted the Greek advance.',Y6);
 P('Turkey','Battle of Dumlupınar',1922,0,30.0,38.85,'Turkish nationalists','Turkey vs Greece','Dumlupınar, Turkey','Final Turkish offensive that ended the Greek campaign.',Y6);
+// ===== American Civil War =====
+const CW='American Civil War (1861–1865)';
+const V=(n,y,e,lo,la,pl,v,uc,cc,tot,r,af,w)=>add('United States',R(n,y,e,lo,la,v,'Union vs Confederacy',pl,'Union: '+uc+'; Confederate: '+cc,tot,0,r,'Context: '+CW+'. '+af,w));
+V('Fort Sumter',1861,0,-79.87,32.75,'Charleston Harbor, South Carolina','Confederacy','0','0',0,'Confederate demand that the Union garrison leave the fort','Opening battle of the war; Lincoln called for 75,000 volunteers.','April 12–13, 1861');
+V('Philippi',1861,0,-80.04,39.15,'Philippi, West Virginia','Union','4','26',30,'Union push to secure western Virginia and its railroad','Early Union success that helped lead to West Virginia’s separation.','June 3, 1861');
+V('First Bull Run',1861,0,-77.52,38.81,'Manassas, Virginia','Confederacy','2,950','1,750',4700,'Union advance on Richmond to end the rebellion quickly','Union retreated to Washington; both sides saw the war would be long.','July 21, 1861');
+V('Wilson’s Creek',1861,0,-93.41,37.1,'Near Springfield, Missouri','Confederacy','1,235','1,184',2419,'Struggle for control of Missouri','Union commander Lyon was killed; Confederates held southwest Missouri for a time.','August 10, 1861');
+V('Hatteras Inlet',1861,0,-75.7,35.23,'Outer Banks, North Carolina','Union','3','770',773,'Union effort to enforce the blockade of the Carolina coast','First Union naval and amphibious success, giving a foothold on the coast.','August 28–29, 1861');
+V('Ball’s Bluff',1861,0,-77.52,39.14,'Near Leesburg, Virginia','Confederacy','921','149',1070,'Union reconnaissance across the Potomac River','The defeat led Congress to form the Joint Committee on the Conduct of the War.','October 21, 1861');
+V('Belmont',1861,0,-89.1,36.77,'Belmont, Missouri','Inconclusive','498','966',1464,'Grant’s raid to disrupt Confederate positions on the Mississippi','Both sides claimed success; Grant gained early experience.','November 7, 1861');
+V('Mill Springs',1862,0,-84.7,37.05,'Nancy, Kentucky','Union','232','439',671,'Confederate attempt to hold eastern Kentucky','Broke the Confederate line in Kentucky; General Zollicoffer was killed.','January 19, 1862');
+V('Fort Henry',1862,0,-88.0,36.53,'Tennessee River, Tennessee','Union','40','79',119,'Union drive to open the Tennessee River','Fall of the fort opened the river to Union gunboats.','February 6, 1862');
+V('Fort Donelson',1862,0,-87.86,36.49,'Cumberland River, Tennessee','Union','2,331','15,067',17398,'Union drive into Tennessee along the Cumberland River','Grant demanded unconditional surrender; Kentucky and much of Tennessee fell to the Union.','February 11–16, 1862');
+V('Hampton Roads',1862,0,-76.3,37.0,'Hampton Roads, Virginia','Inconclusive','409','24',433,'Confederate ironclad Virginia attacked the Union blockading fleet','First clash of ironclads; wooden warships became obsolete.','March 8–9, 1862');
+V('Glorieta Pass',1862,0,-105.76,35.56,'New Mexico Territory','Union','~100','~100',200,'Confederate attempt to take New Mexico and its supply routes','Union destroyed Confederate supply wagons, ending the invasion of New Mexico.','March 26–28, 1862');
+V('Shiloh',1862,0,-88.32,35.15,'Pittsburg Landing, Tennessee','Union','13,047','10,694',23741,'Confederate surprise attack on Grant’s army','Union held the field; the scale of the losses shocked the nation.','April 6–7, 1862');
+V('Fort Pulaski',1862,0,-80.89,32.03,'Near Savannah, Georgia','Union','1','364',365,'Union blockade of Savannah','Rifled cannon breached the masonry fort, making such forts obsolete.','April 10–11, 1862');
+V('Seven Pines',1862,0,-77.3,37.52,'Near Richmond, Virginia','Inconclusive','5,739','7,997',13736,'Confederate attack on McClellan during the Peninsula Campaign','General Johnston was wounded and Robert E. Lee took command.','May 31–June 1, 1862');
+V('Beaver Dam Creek',1862,0,-77.34,37.6,'Near Mechanicsville, Virginia','Union','400','1,300',1700,'Start of Lee’s Seven Days offensive near Richmond','Union held but withdrew; the Seven Days continued.','June 26, 1862');
+V('Gaines’s Mill',1862,0,-77.26,37.6,'Near Richmond, Virginia','Confederacy','6,800','8,700',15500,'Lee’s attack on the Union right flank','Union forced to retreat toward the James River.','June 27, 1862');
+V('Malvern Hill',1862,0,-77.26,37.4,'Near Richmond, Virginia','Union','Not provided','Not provided',8500,'Final battle of the Seven Days','Union held the hill but withdrew; Richmond was saved for the Confederacy.','July 1, 1862');
+V('Cedar Mountain',1862,0,-78.0,38.43,'Culpeper County, Virginia','Confederacy','1,400','1,307',2707,'Union attempt to block Jackson’s advance','The win helped Lee turn on Pope’s army.','August 9, 1862');
+V('Second Bull Run',1862,0,-77.52,38.81,'Manassas, Virginia','Confederacy','13,830','8,350',22180,'Lee’s offensive against Pope’s Army of Virginia','Union retreated to Washington; Lee invaded Maryland.','August 28–30, 1862');
+V('Chantilly',1862,0,-77.4,38.88,'Fairfax County, Virginia','Inconclusive','1,300','800',2100,'Jackson’s move to cut off Pope’s retreat','Union covered its retreat; generals Kearny and Stevens were killed.','September 1, 1862');
+V('South Mountain',1862,0,-77.62,39.45,'Maryland','Union','Not provided','Not provided',4500,'Union pursuit of Lee’s army into Maryland','Union took the passes, but Lee gained time to gather at Sharpsburg.','September 14, 1862');
+V('Antietam',1862,0,-77.74,39.47,'Sharpsburg, Maryland','Union (strategic)','Not provided','Not provided',23100,'Lee’s invasion of Maryland','Bloodiest single day in US history; Lee withdrew and Lincoln issued the preliminary Emancipation Proclamation.','September 17, 1862');
+V('Perryville',1862,0,-84.96,37.65,'Perryville, Kentucky','Union (strategic)','4,211','3,196',7407,'Confederate invasion of Kentucky','Confederates withdrew; Kentucky stayed in the Union.','October 8, 1862');
+V('Fredericksburg',1862,0,-77.46,38.3,'Fredericksburg, Virginia','Confederacy','13,353','4,576',17929,'Union attempt to cross the Rappahannock toward Richmond','Burnside’s frontal assaults failed and Union morale fell.','December 11–15, 1862');
+V('Stones River',1862,1863,-86.42,35.88,'Murfreesboro, Tennessee','Union','13,249','10,266',23515,'Union advance on Murfreesboro','Union held the field and kept Middle Tennessee.','December 31, 1862–January 2, 1863');
+V('Arkansas Post',1863,0,-91.34,33.99,'Arkansas River, Arkansas','Union','1,047','5,500',6547,'Union expedition against the fort threatening river traffic','Large Confederate garrison captured; Arkansas River opened to Union.','January 9–11, 1863');
+V('Raymond',1863,0,-90.42,32.26,'Raymond, Mississippi','Union','442','514',956,'Grant’s march on Jackson in the Vicksburg campaign','Opened the way to Jackson.','May 12, 1863');
+V('Chancellorsville',1863,0,-77.65,38.31,'Spotsylvania County, Virginia','Confederacy','~17,000','~12,600',29600,'Hooker’s flanking attack on Lee near Fredericksburg','Lee’s boldest victory, but Stonewall Jackson was fatally wounded.','April 30–May 6, 1863');
+V('Siege of Vicksburg',1863,0,-90.88,32.35,'Vicksburg, Mississippi','Union','10,142','9,091',19233,'Union campaign to control the Mississippi River','Fall of Vicksburg split the Confederacy and raised Grant to national fame.','May 18–July 4, 1863');
+V('Siege of Port Hudson',1863,0,-91.28,30.7,'Louisiana','Union','5,000','7,208',12208,'Union effort to open the lower Mississippi','Surrender gave the Union control of the whole river.','May 21–July 9, 1863');
+V('Brandy Station',1863,0,-77.88,38.52,'Culpeper County, Virginia','Inconclusive','Not provided','Not provided',1090,'Union cavalry raid before the Gettysburg campaign','Largest cavalry battle of the war; Union cavalry showed new strength.','June 9, 1863');
+V('First Fort Wagner',1863,0,-79.87,32.72,'Morris Island, South Carolina','Confederacy','339','12',351,'Union attempt to take Charleston Harbor’s defences','Assault repulsed; Union turned to siege tactics.','July 10–11, 1863');
+V('Second Fort Wagner',1863,0,-79.87,32.72,'Morris Island, South Carolina','Confederacy','1,515','174',1689,'Assault led by the 54th Massachusetts, one of the first Black regiments','The attack failed, but the 54th’s courage changed attitudes toward Black soldiers.','July 18, 1863');
+V('Chickamauga',1863,0,-85.26,34.9,'Georgia','Confederacy','16,170','18,454',34624,'Union advance on Chattanooga','Union retreated into Chattanooga; second bloodiest battle of the war.','September 19–20, 1863');
+V('Chattanooga',1863,0,-85.31,35.05,'Chattanooga, Tennessee','Union','5,815','6,670',12485,'Confederate siege of the Union army in Chattanooga','Union broke the siege, opening Georgia to Sherman.','November 23–25, 1863');
+V('Wilderness',1864,0,-77.7,38.31,'Spotsylvania County, Virginia','Inconclusive','18,400','11,400',29800,'Start of Grant’s Overland Campaign against Lee','Neither side won; Grant kept moving south.','May 5–7, 1864');
+V('Spotsylvania',1864,0,-77.6,38.2,'Spotsylvania County, Virginia','Inconclusive','18,000','12,000',30000,'Grant’s drive to flank Lee toward Richmond','Prolonged trench fighting; Grant kept pressing south.','May 8–21, 1864');
+V('Resaca',1864,0,-84.94,34.59,'Georgia','Union (strategic)','2,747','2,800',5547,'Sherman’s advance on Atlanta','Confederates withdrew toward Atlanta.','May 13–15, 1864');
+V('New Market',1864,0,-78.67,38.65,'Shenandoah Valley, Virginia','Confederacy','840','540',1380,'Union advance up the Shenandoah Valley','Cadets of the Virginia Military Institute helped win; the Union advance halted.','May 15, 1864');
+V('Cold Harbor',1864,0,-77.28,37.58,'Near Richmond, Virginia','Confederacy','13,000','2,500',15500,'Grant’s attempt to break Lee’s lines before Richmond','Costly Union assaults failed; Grant moved on to Petersburg.','May 31–June 3, 1864');
+V('Battle of Atlanta',1864,0,-84.37,33.75,'Atlanta, Georgia','Union','3,641','8,499',12140,'Sherman’s campaign to capture Atlanta','Union held; Atlanta fell on September 2, 1864.','July 22, 1864');
+V('Cedar Creek',1864,0,-78.3,39.0,'Shenandoah Valley, Virginia','Union','5,665','2,600',8265,'Early’s surprise attack on Sheridan','Sheridan’s counterattack destroyed Early’s army and secured the Valley.','October 19, 1864');
+V('Nashville',1864,0,-86.78,36.1,'Nashville, Tennessee','Union','3,061','6,000',9061,'Hood’s invasion of Tennessee','The Confederate Army of Tennessee was shattered.','December 15–16, 1864');
+// ===== Mongol conquests =====
+const MG='Mongol conquests and invasions (1211–1293)';
+const M=(c,n,y,e,lo,la,pl,v,p,r,af)=>add(c,R(n,y,e,lo,la,v,p,pl,'',0,0,r,'Context: '+MG+'. '+af,''));
+M('China','Battle of Yehuling',1211,0,114.9,40.5,'Northern China','Mongol Empire','Mongol Empire vs Jin dynasty','Mongol expansion into Jin territory','Jin military resistance was weakened significantly.');
+M('Kyrgyzstan','Conquest of Qara Khitai',1218,0,75.25,42.74,'Central Asia','Mongol Empire','Mongol forces vs Qara Khitai','Mongol expansion into Central Asia','Qara Khitai lost its independence.');
+M('Afghanistan','Battle of Parwan',1221,0,69.2,35.0,'Present-day Afghanistan','Khwarazmian Empire','Mongol Empire vs Khwarazmians under Jalal al-Din','Resistance against Mongol expansion','Jalal al-Din briefly regained momentum.');
+M('Pakistan','Battle of the Indus',1221,0,72.25,33.9,'Indus River region','Mongol Empire','Mongol Empire vs Khwarazmians','Mongol pursuit of Jalal al-Din','Khwarazmian resistance was severely weakened.');
+M('Ukraine','Battle of the Kalka River',1223,0,37.6,47.1,'Present-day Ukraine','Mongol Empire','Mongols vs Rus’ principalities and Kipchaks','Mongol expansion into the western steppe','Rus’ and Kipchak forces suffered a major setback.');
+M('China','Battle of Sanfengshan',1232,0,113.4,34.2,'Henan, China','Mongol Empire','Mongol Empire vs Jin dynasty','Final phase of the Mongol–Jin conflict','Jin resistance was weakened further.');
+M('Russia','Battle of the Sit River',1238,0,38.4,58.0,'North-eastern Rus’','Mongol Empire','Mongols vs Vladimir-Suzdal','Mongol invasion of the Rus’ principalities','Vladimir-Suzdal’s political and military power was weakened.');
+M('Poland','Battle of Chmielnik',1241,0,20.74,50.62,'Poland','Mongol Empire','Mongols vs Polish forces','Mongol expansion into Central Europe','Polish resistance was weakened.');
+M('Poland','Battle of Legnica',1241,0,16.2,51.2,'Silesia, Poland','Mongol Empire','Mongols vs a coalition led by Henry II of Silesia','Mongol invasion of Poland','The Mongols continued their European campaign.');
+M('Hungary','Battle of Mohi',1241,0,20.95,47.95,'Hungary','Mongol Empire','Mongol Empire vs Kingdom of Hungary','Mongol expansion into Hungary','Hungary suffered major political and territorial disruption.');
+M('Turkey','Battle of Köse Dağ',1243,0,38.3,40.0,'Anatolia, Turkey','Mongol Empire','Mongol Empire vs Seljuk Sultanate of Rum','Mongol expansion into Anatolia','The Seljuk sultanate became a Mongol-dependent state.');
+M('Israel','Battle of Ain Jalut',1260,0,35.38,32.55,'Jezreel Valley (Palestine region)','Mamluk Sultanate','Mongol Empire vs Mamluk Sultanate','Conflict over control of Syria and the Levant','Mongol expansion towards Egypt was halted.');
+M('Myanmar','Battle of Ngasaunggyan',1277,0,97.2,24.3,'Present-day Myanmar','Yuan dynasty','Yuan Mongol forces vs Pagan Kingdom','Yuan expansion into Burma','Pagan’s authority was weakened.');
+M('Vietnam','Mongol invasion of Đại Việt (1285)',1285,0,105.9,21.2,'Northern Vietnam','Đại Việt','Yuan dynasty vs Đại Việt','Yuan attempt to secure greater control over Vietnam','The Trần dynasty kept its independence.');
+M('Vietnam','Battle of Bạch Đằng River',1288,0,106.78,20.95,'Northern Vietnam','Đại Việt','Yuan dynasty vs Đại Việt','Final major phase of the Yuan invasion of Vietnam','Yuan forces withdrew and Vietnamese independence was preserved.');
+M('Indonesia','Mongol expedition to Java',1293,0,112.75,-7.25,'Java, Indonesia','Majapahit (expedition failed)','Yuan expedition vs the emerging Majapahit state','Attempt to establish Mongol authority over Java','The expedition withdrew without establishing lasting control.');
+M('China','Fall of Zhongdu',1215,0,116.38,39.9,'Present-day Beijing, China','Mongol Empire','Mongol Empire vs Jin dynasty','Conquest of the Jin capital','Jin control over northern China was weakened.');
+M('Uzbekistan','Siege of Bukhara',1220,0,64.42,39.77,'Uzbekistan','Mongol Empire','Mongol Empire vs Khwarazmian defenders','Conquest of Khwarazmian territory','Bukhara came under Mongol control.');
+M('Uzbekistan','Siege of Samarkand',1220,0,66.96,39.65,'Uzbekistan','Mongol Empire','Mongol Empire vs Khwarazmian defenders','Expansion into Transoxiana','Samarkand became part of the Mongol Empire.');
+M('Russia','Siege of Ryazan',1237,1238,39.6,54.38,'Rus’ territories','Mongol Empire','Mongol Empire vs Principality of Ryazan','Invasion of the Rus’ principalities','Ryazan was devastated and lost its independence.');
+M('Ukraine','Siege of Kyiv (1240)',1240,0,30.52,50.45,'Present-day Ukraine','Mongol Empire','Mongol Empire vs Principality of Kyiv','Expansion into the western Rus’ territories','Kyiv fell under Mongol domination.');
+M('Iraq','Siege of Baghdad (1258)',1258,0,44.4,33.31,'Iraq','Mongol Empire','Mongol Empire vs Abbasid Caliphate','Expansion into Mesopotamia','Abbasid political rule in Baghdad ended.');
+M('China','Siege of Xiangyang',1268,1273,112.15,32.04,'Hubei, China','Yuan dynasty','Yuan dynasty vs Southern Song dynasty','Conquest of Southern Song China','Yuan forces gained an important route into southern China.');
+M('China','Battle of Yamen',1279,0,113.0,22.2,'Guangdong, China','Yuan dynasty','Yuan dynasty vs Southern Song dynasty','Final resistance by the Southern Song','The Song dynasty ended and Mongol rule over China was consolidated.');
+M('Japan','First Mongol invasion of Japan',1274,0,130.4,33.6,'Hakata Bay, Japan','Japanese defenders','Yuan dynasty and allies vs Japanese defenders','Yuan attempt to bring Japan under its authority','Japan remained independent.');
+M('Japan','Second Mongol invasion of Japan',1281,0,130.4,33.6,'Hakata Bay, Japan','Japanese defenders','Yuan dynasty and allies vs Japanese defenders','Renewed attempt to conquer Japan','The invasion failed and the Yuan abandoned attempts to conquer Japan.');
+// ===== Hundred Years’ War =====
+const HW='Hundred Years’ War (1337–1453)';
+const H=(c,n,y,e,lo,la,pl,v,af,p,cs)=>add(c,R(n,y,e,lo,la,v,p||'England vs France and allies',pl,cs||'',0,0,'','Context: '+HW+'. '+af,''));
+H('Netherlands','Battle of Cadzand',1337,0,3.4,51.37,'Cadzand, Flanders','England','English forces gained an early victory in Flanders.');
+H('Netherlands','Battle of Arnemuiden',1338,0,3.67,51.5,'Arnemuiden, Zeeland','France','French forces captured English ships.');
+H('Netherlands','Battle of Sluys',1340,0,3.38,51.3,'Sluis, Flanders','England','French naval power was severely weakened.');
+H('France','Battle of Saint-Omer',1340,0,2.25,50.75,'Saint-Omer, France','France (strategic)','English-Flemish forces withdrew.');
+H('Belgium','Siege of Tournai',1340,0,3.39,50.6,'Tournai, Belgium','France (strategic)','The siege ended through a truce.');
+H('France','Battle of Brest',1342,0,-4.49,48.39,'Brest, Brittany','England','English forces maintained their position in Brittany.');
+H('France','Battle of Morlaix',1342,0,-3.83,48.58,'Morlaix, Brittany','England','English victory strengthened their position in Brittany.');
+H('France','Battle of Bergerac',1345,0,0.48,44.85,'Bergerac, Gascony','England','English forces captured and sacked Bergerac.');
+H('France','Battle of Auberoche',1345,0,0.9,45.2,'Auberoche, Gascony','England','Major English victory in Gascony.');
+H('France','Battle of Caen',1346,0,-0.37,49.18,'Caen, Normandy','England','Caen was captured and sacked.');
+H('France','Battle of Blanchetaque',1346,0,1.65,50.1,'Somme estuary','England','English forces crossed the Somme successfully.');
+H('France','Battle of Crécy',1346,0,1.88,50.25,'Crécy-en-Ponthieu','England','Decisive English victory; French military leadership suffered a major setback.',0,'French losses in the tens of thousands, English far lower; exact figures disputed');
+H('United Kingdom','Battle of Neville’s Cross',1346,0,-1.6,54.77,'Durham, England','England','Scottish King David II was captured, weakening France’s northern ally.','England vs Scotland');
+H('France','Siege of Calais (1346)',1346,1347,1.86,50.95,'Calais, France','England','Calais became an English possession and an important military base.');
+H('France','Battle of La Roche-Derrien',1347,0,-3.26,48.74,'La Roche-Derrien, Brittany','England and Brittany allies','French-backed forces suffered defeat in Brittany.');
+H('United Kingdom','Battle of Winchelsea',1350,0,0.7,50.9,'English Channel off Winchelsea','England','English naval victory against Castilian forces allied with France.','England vs Castile');
+H('France','Combat of the Thirty',1351,0,-2.55,47.95,'Josselin, Brittany','Indecisive','Famous chivalric encounter during the Breton conflict.','Montfortist (English-backed) vs Blois (French-backed) champions');
+H('France','Battle of Mauron',1352,0,-2.28,48.08,'Mauron, Brittany','England and Brittany allies','English-Breton forces strengthened their position.');
+H('France','Battle of Poitiers',1356,0,0.4,46.55,'Near Poitiers','England','French King John II was captured; France faced a major political crisis.',0,'French suffered heavy losses and the king was captured; exact estimates uncertain');
+H('France','Siege of Reims',1359,1360,4.03,49.25,'Reims, France','England (campaign outcome)','The English failed to capture the city.');
+H('France','Battle of Cocherel',1364,0,1.3,49.0,'Cocherel, Normandy','France','French forces defeated Charles of Navarre’s allies.','France vs Navarre and English allies');
+H('France','Battle of Auray',1364,0,-2.98,47.67,'Auray, Brittany','England-backed Montfort faction','Ended the Breton War of Succession.','Montfort (England-backed) vs Blois (France-backed)');
+H('Spain','Battle of Nájera',1367,0,-2.73,42.42,'Nájera, Castile','England-backed Castilian faction','Peter of Castile regained his throne temporarily.','Peter of Castile and England vs Henry of Trastámara and France');
+H('Spain','Battle of Montiel',1369,0,-2.87,38.7,'Montiel, Castile','Henry of Trastámara’s faction','Peter of Castile was defeated and killed.','Henry of Trastámara vs Peter of Castile');
+H('France','Siege of Limoges',1370,0,1.26,45.83,'Limoges, France','England','The Black Prince captured Limoges.');
+H('France','Battle of Pontvallain',1370,0,0.17,47.75,'Pontvallain, Maine','France','French forces gained an important victory.');
+H('France','Battle of La Rochelle',1372,0,-1.15,46.15,'Off La Rochelle','Castile (French ally)','English naval power in the region was seriously weakened.','England vs Castile');
+H('France','Battle of Chizé',1373,0,-0.42,46.15,'Chizé, Poitou','France','French forces defeated an English army.');
+H('Belgium','Battle of Roosebeke',1382,0,3.17,50.9,'Westrozebeke, Flanders','France','French royal forces defeated Flemish rebels.','France vs Flemish rebels');
+H('France','Despenser Crusade',1383,0,2.37,51.03,'Flanders coast (Dunkirk, Gravelines)','France and its allies (strategic)','The English-backed campaign failed to achieve its objectives.');
+H('France','Siege of Harfleur',1415,0,0.2,49.5,'Harfleur, Normandy','England','Harfleur was captured, providing an English foothold in Normandy.');
+H('France','Battle of the Seine',1416,0,0.0,49.6,'Seine estuary off Harfleur','England','English naval success helped relieve the pressure on Harfleur.');
+H('France','Siege of Rouen (1418)',1418,1419,1.1,49.44,'Rouen, Normandy','England','Normandy’s most important city fell to Henry V.');
+H('France','Battle of Baugé',1421,0,-0.1,47.54,'Baugé, Anjou','France and Scotland','English forces were defeated; the Duke of Clarence was killed.','England vs France and Scotland');
+H('France','Siege of Meaux',1421,1422,2.88,48.96,'Meaux, France','England','Meaux surrendered, strengthening English control in northern France.');
+H('France','Battle of Cravant',1423,0,3.67,47.68,'Cravant, Burgundy','England and Burgundy','French-Scottish forces were defeated.','England and Burgundy vs France and Scotland');
+H('France','Battle of La Brossinière',1423,0,-0.65,48.4,'La Brossinière, Maine','France and Brittany allies','English forces were defeated.');
+H('France','Battle of Verneuil',1424,0,0.93,48.74,'Verneuil, Normandy','England and Burgundy','Major English victory against French and Scottish forces.','England and Burgundy vs France and Scotland');
+H('France','Siege of Montargis',1427,0,2.74,48.0,'Montargis, France','France','French forces successfully defended the town.');
+H('France','Siege of Orléans',1428,1429,1.9,47.9,'Orléans, France','France','French victory became a turning point in the war.');
+H('France','Battle of the Herrings',1429,0,1.8,48.2,'Rouvray, near Orléans','England','English forces defeated a French relief force.');
+H('France','Battle of Jargeau',1429,0,2.12,47.86,'Jargeau, Loire','France','French forces recaptured Jargeau.');
+H('France','Battle of Meung-sur-Loire',1429,0,1.7,47.83,'Meung-sur-Loire','France','French forces captured the bridge and town.');
+H('France','Battle of Beaugency',1429,0,1.63,47.78,'Beaugency, Loire','France','English forces surrendered the town.');
+H('France','Battle of Patay',1429,0,1.7,48.05,'Patay, Loire Valley','France','Decisive French victory; English forces lost much of their military advantage in the Loire Valley.');
+H('France','Siege of Compiègne',1430,0,2.82,49.42,'Compiègne, France','Burgundy (tactical)','Joan of Arc was captured by Burgundian forces.','France vs Burgundy');
+H('France','Battle of Bulgnéville',1431,0,5.9,48.2,'Bulgnéville, Lorraine','Burgundy','Burgundian forces defeated René of Anjou’s army.','Burgundy vs René of Anjou');
+H('France','Siege of Paris (1435–1436)',1435,1436,2.35,48.86,'Paris, France','France','Paris returned to French royal control.');
+H('France','Siege of Calais (1436)',1436,0,1.86,50.95,'Calais, France','England (defensive)','The English retained Calais.','England vs Burgundy');
+H('France','Battle of Tartas',1442,0,-0.8,43.83,'Tartas, Gascony','France','French influence in Gascony increased.');
+H('France','Siege of Fougères',1449,0,-1.2,48.35,'Fougères, Brittany','France','French forces captured the town, helping restart the conflict.');
+H('France','Siege of Rouen (1449)',1449,0,1.1,49.44,'Rouen, Normandy','France','Normandy returned to French control.');
+H('France','Battle of Formigny',1450,0,-0.9,49.33,'Formigny, Normandy','France and Brittany','Major French victory; English control of Normandy collapsed.');
+H('France','Siege of Cherbourg',1450,0,-1.62,49.64,'Cherbourg, Normandy','France','French forces completed their conquest of Normandy.');
+H('France','Battle of Blanquefort',1450,0,-0.64,44.9,'Blanquefort, near Bordeaux','France','French forces defeated an English army near Bordeaux.');
+H('France','Capture of Bordeaux (1451)',1451,0,-0.58,44.84,'Bordeaux, Gascony','France','French forces gained control of Bordeaux.');
+H('France','Recapture of Bordeaux (1452)',1452,0,-0.58,44.84,'Bordeaux, Gascony','England','John Talbot temporarily restored English control.');
+H('France','Battle of Castillon',1453,0,0.04,44.85,'Castillon-la-Bataille, Gascony','France','Decisive French victory; John Talbot was killed.');
+H('France','Fall of Bordeaux (1453)',1453,0,-0.58,44.84,'Bordeaux, Gascony','France','English territorial control in France effectively ended, apart from Calais.');
 const B=[];Object.keys(DATA).forEach(c=>DATA[c].forEach(o=>B.push([o.name,o.year,o.end||0,c,o.lon,o.lat,o.victor,o.nations,o.casualties,o.equipment,o.reason,o.place,0,o.cas||0,o.when||'',o.note||''])));
 // ---- Era backgrounds: weapons and technology of each period (drawn as inline SVG) ----
 const K='#2a1c14';
@@ -1315,9 +1475,10 @@ function draw(c,scope,hits,fit){
    ...(KOK?[]:[{type:'custom',coordinateSystem:'geo',z:1,data:[{name:INDIA,value:[77,34]}],renderItem:(p,api)=>({type:'polygon',shape:{points:KM.map(q=>api.coord(q))},style:{fill:isIn?hl:land,stroke:isIn?hl:land,lineWidth:1}})}]),
    {type:'scatter',coordinateSystem:'geo',symbolSize:7,itemStyle:{color:css('--mut'),opacity:.6},data:[]},
    {type:'scatter',coordinateSystem:'geo',symbolSize:symFn,cursor:'pointer',itemStyle:{color:'#ff3b3b',borderColor:'#ffffff',borderWidth:1.5,shadowBlur:8,shadowColor:'rgba(255,59,59,.8)'},label:{show:false},data:hits.map(pt)}]},true)}
+const REM={'Gettysburg':'Turning point of the American Civil War; Lincoln delivered the Gettysburg Address at the site that November.','Antietam':'Bloodiest single day in American history.','Hampton Roads':'First battle between ironclad warships (USS Monitor and CSS Virginia).','Fort Pulaski':'Rifled cannon showed that masonry forts were obsolete.','Second Fort Wagner':'The assault was led by the 54th Massachusetts, one of the first Black regiments in the Union army.','Siege of Vicksburg':'Its fall, a day after Gettysburg ended, is often seen as the turning point of the war.','Lepanto':'One of the last major battles fought mainly between galley fleets.','Fall of Constantinople':'Ottoman cannon helped breach the city walls; it marked the end of the Byzantine Empire.','Battle of Moh\u00e1cs (1526)':'King Louis II of Hungary was killed.','Great Siege of Malta (1565)':'The Knights and Maltese defenders held out against a much larger Ottoman force.','Siege of Szigetv\u00e1r (1566)':'Suleiman the Magnificent died during the siege.','Siege of Candia (1648)':'One of the longest sieges in history, lasting over 21 years.','Battle of Navarino':'Often described as the last major naval battle fought entirely with sailing ships.','Battle of Sinop':'Russian explosive shells showed how vulnerable wooden warships had become.','Gallipoli campaign':'Mustafa Kemal (later Atat\u00fcrk) rose to prominence here.','Battle of Ain Jalut':'One of the first major defeats of the Mongols.','Battle of B\u1ea1ch \u0110\u1eb1ng River':'Vietnamese forces trapped the Yuan fleet using iron-tipped stakes hidden in the river.','Second Mongol invasion of Japan':'A typhoon destroyed much of the invasion fleet; the Japanese called it kamikaze, the divine wind.','Siege of Baghdad (1258)':'The city was sacked and the last Abbasid caliph, al-Musta\u2019sim, was executed.','Siege of Xiangyang':'Counterweight trebuchets helped the Yuan break the city\u2019s defences.'};
 function cardHtml(b){return `<article class="bc" id="b${B.indexOf(b)}"><h3>${b[0]}</h3><dl>
  <dt>Year</dt><dd>${yrs(b)}</dd><dt>Place</dt><dd>${b[11]}, ${b[3]}</dd><dt>Nations involved</dt><dd>${b[7]}</dd>
- <dt>Victor</dt><dd>${b[6]}</dd><dt>Casualties</dt><dd>${b[8]}</dd><dt>Equipment used &amp; lost</dt><dd>${b[9]}</dd><dt>Reason</dt><dd>${b[10]}</dd>${b[15]?'<dt>Aftermath &amp; source</dt><dd>'+b[15]+'</dd>':''}</dl><a class="wk" href="${wk(b)}" target="_blank" rel="noopener noreferrer">Read about this battle on Wikipedia ↗</a></article>`}
+ <dt>Victor</dt><dd>${b[6]}</dd><dt>Casualties</dt><dd>${b[8]}</dd>${REM[b[0]]?'<dt>Special remarks</dt><dd>'+REM[b[0]]+'</dd>':''}<dt>Reason</dt><dd>${b[10]}</dd>${b[15]?'<dt>Aftermath &amp; source</dt><dd>'+b[15]+'</dd>':''}</dl><a class="wk" href="${wk(b)}" target="_blank" rel="noopener noreferrer">Read about this battle on Wikipedia ↗</a></article>`}
 function render(){
  const sq=$('sq').value.trim();if(sq.length>1){renderSearch(sq);return}
  const c=pick(),y=getRange();$('ye').textContent='';
@@ -1358,8 +1519,8 @@ $('zi').onclick=()=>zoomBy(1.4);$('zo').onclick=()=>zoomBy(1/1.4);
 $('rs').onclick=()=>{cs.value='';ct.value='';cp.value='';yi.value='';$('sq').value='';render()};
 window.addEventListener('resize',()=>chart&&chart.resize());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!$('battles').classList.contains('hide'))render()});
-function go(v){document.querySelector('header').classList.toggle('hide',v!=='battles');if(v!=='battles')$('bg').classList.remove('on');$('home').classList.toggle('hide',v!=='');$('battles').classList.toggle('hide',v!=='battles');$('weaponry').classList.toggle('hide',v!=='weaponry');location.hash=v;if(v==='battles')render()}
-function route(){go(location.hash==='#battles'?'battles':location.hash==='#weaponry'?'weaponry':'')}
+function go(v){document.querySelector('header').classList.toggle('hide',v!=='battles');if(v!=='battles')$('bg').classList.remove('on');$('home').classList.toggle('hide',v!=='');$('battles').classList.toggle('hide',v!=='battles');$('weaponry').classList.toggle('hide',v!=='weaponry');$('playback').classList.toggle('hide',v!=='playback');location.hash=v;if(v==='battles')render();if(v==='playback'&&window.pbOpen)window.pbOpen()}
+function route(){go(location.hash==='#battles'?'battles':location.hash==='#weaponry'?'weaponry':location.hash==='#playback'?'playback':'')}
 $('stb').textContent=B.length.toLocaleString();$('stc').textContent=new Set(B.map(b=>b[3])).size;$('sty').textContent=fy(Math.min(...B.map(b=>b[1])))+' – '+fy(Math.max(...B.map(b=>b[1])));
 window.addEventListener('hashchange',route);route();
 // ===== Battle search =====
@@ -1378,4 +1539,269 @@ function renderSearch(sq){
 
 $('sq').addEventListener('input',render);
 $('sl').innerHTML=B.map(b=>'<option value="'+b[0].replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">').join('');
+</script>
+<script>
+(function(){var g=function(i){return document.getElementById(i)};
+var sel=g('pbw'),btn=g('pbp'),rng=g('pbs'),lbl=g('pbl'),spd=g('pbv'),leg=document.querySelector('.pbk');
+var STOP=['empire','kingdom','forces','force','army','dynasty','republic','allies','coalition','principality','states','state','united','sultanate','holy','league','their','from','with'];
+var wd=function(s){return (String(s).toLowerCase().match(/[a-z]{4,}/g)||[]).filter(function(w){return STOP.indexOf(w)<0}).map(function(w){return w.slice(0,5)})};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')};
+var SIDES=[[/coalition|peninsular|invasion of russia/i,'France'],[/american revolutionary/i,'Britain'],[/eastern front|western front/i,'Germany'],[/pacific war|sino-japanese/i,'Japan'],[/roman expansion/i,'Rome'],[/persian invasion|ionian/i,'Persia'],[/punic/i,'Carthage'],[/civil war/i,'Union'],[/hundred years/i,'England']];
+var ALX={britain:'brita briti engla engli',england:'engla engli brita briti',france:'franc frenc',germany:'germa pruss reich',rome:'rome roman',persia:'persi achae'};
+var ALI={'United Kingdom':'engla scotl brita briti wales','Germany':'germa pruss','Turkey':'ottom','Mongolia':'mongo','Iran':'persi','Italy':'rome roman'};
+var COL={i:'#f4949c',d:'#93bdff',n:'#9aa0b4'},RING={i:'#e63946',d:'#2d7ff9',n:'#9aa0b4'},INIT={i:'#ee1126',d:'#1261ff'};
+/* Territory events: conquests that were not single battles. [time, title, countries, owner(i=invader,d=defender), box[x0,y0,x1,y1] or null, entry point] */
+var EVS=[[/eastern front of world war ii/i,[
+[1938.2,'Germany annexes Austria (Anschluss)',['Austria'],'i',null,[11,48.5]],
+[1939.2,'Germany occupies Czechoslovakia (Bohemia and Moravia)',['Czechia'],'i',null,[14.4,50.1]],
+[1939.7,'Germany sweeps through western Poland',['Poland'],'i',[0,0,23.5,90],[14,52.3]],
+[1939.75,'The Soviet Union sweeps into eastern Poland',['Poland'],'d',[23.5,0,40,90],[24.5,51]],
+[1940.3,'Germany conquers Norway',['Norway'],'i',null,[9,58.5]],
+[1941.5,'Operation Barbarossa: Germany attacks on three fronts, toward Leningrad, Moscow and Kyiv',['Lithuania','Latvia','Estonia','Belarus','Ukraine','Russia'],'i',null,[24,53],[{c:['Lithuania','Latvia','Estonia','Russia'],box:[20,54,34,61],a:[21,55.5],z:[30,59.6]},{c:['Belarus','Russia'],box:[23,50.5,38,56.5],a:[23.5,52.5],z:[36.5,55.3]},{c:['Ukraine'],box:[22,44,36,52.5],a:[24,50],z:[34.5,48.3]},{c:['Ukraine','Russia'],box:[31,44,41,49.5],a:[31,47.5],z:[39,47.2]}],true],
+[1941.9,'The German advance reaches the gates of Moscow',['Russia'],'i',[0,50,38.5,62],[30,56],null,true],
+[1942.5,'Germany drives into southern Russia and the Caucasus',['Russia'],'i',[36,43,46,52],[38,50],null,true],
+[1943.9,'Soviets retake eastern Ukraine and the Dnieper line',['Ukraine'],'d',null,[36,49],null,true],
+[1943.95,'Soviets recover western Russia',['Russia'],'d',[0,43,48,62],[40,52],null,true],
+[1944.5,'Operation Bagration liberates Belarus',['Belarus'],'d',null,[32,54],null,true],
+[1944.7,'Soviets retake the Baltic states',['Lithuania','Latvia','Estonia'],'d',null,[26,57],null,true],
+[1944.8,'Soviets drive through eastern Poland',['Poland'],'d',[20,0,40,90],[23.5,52],null,true],
+[1945.1,'Soviets sweep through the rest of Poland',['Poland'],'d',[0,0,20,90],[19,52],null,true],
+[1945.3,'Soviets enter eastern Germany',['Germany'],'d',[10.5,0,40,90],[15,52],null,true],
+[1945.35,'Soviets take Vienna and Austria',['Austria'],'d',null,[16.4,48.2],null,true]]]];
+var MO=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+var keyOf=function(b){var t=String(b[14]).toLowerCase(),best=-1,pos=1e9;MO.forEach(function(m,i){var p=t.indexOf(m);if(p>=0&&p<pos){pos=p;best=i}});return b[1]+(best>=0?best/12:.5)};
+var m={};B.forEach(function(b){var w=warOf(b);if(w)(m[w]=m[w]||[]).push(b)});
+var W=Object.keys(m).filter(function(w){return m[w].length>=3}).map(function(w){return [w,m[w],Math.min.apply(0,m[w].map(function(x){return x[1]}))]}).sort(function(a,b){return a[2]-b[2]});
+sel.innerHTML='<option value="">Choose a war\u2026</option>'+W.map(function(x,i){return '<option value="'+i+'">'+esc(x[0])+' ('+x[1].length+' battles)</option>'}).join('');
+g('pbd2').innerHTML=W.map(function(x){return '<option value="'+esc(x[0])+'">'}).join('');
+g('pbq').placeholder='Search a war\u2026';
+var SKULL='<svg width="15" height="15" viewBox="0 0 16 16"><path d="M8 1C4.5 1 2 3.4 2 6.6c0 1.9.9 3.1 2 3.9V13h2v-1.5h1V13h2v-1.5h1V13h2v-2.5c1.1-.8 2-2 2-3.9C14 3.4 11.5 1 8 1z" fill="#f4f1ea" stroke="#222" stroke-width=".8"/><circle cx="5.6" cy="7" r="1.5" fill="#222"/><circle cx="10.4" cy="7" r="1.5" fill="#222"/><path d="M8 8.6l-.9 1.6h1.8z" fill="#222"/></svg>';
+leg.innerHTML='<span><i style="background:'+INIT.i+'"></i><i style="background:'+COL.i+'"></i><span id="pbi">Invader</span>: start / conquered</span><span><i style="background:'+INIT.d+'"></i><i style="background:'+COL.d+'"></i><span id="pbd">Defender</span>: start / conquered</span><span>'+SKULL+' very high casualties</span><span>Zoom in for battle flags</span>';
+var chart=null;
+var L=[],invW=[],INVT='',curWar='',timer=null,step=0,TO=[],CZ=[],RAD=3,FE=null,ov=null,MK=[],BASEZ=1,KI=[],KD=[],UI=[],UD=[],TRLS=[],PL=null,ENC={},AD=null,HW=1,HWE=2,RR=null;
+function ensureP(){if(chart)return;if(typeof ok==='undefined'||!ok||typeof echarts==='undefined')return;chart=echarts.init(g('pmap'));resetMap();window.addEventListener('resize',function(){chart.resize();reflow()})}
+function resetMap(){chart.setOption({geo:{map:MAPN,roam:true,center:null,zoom:1,regions:[],silent:false,label:{show:false},itemStyle:{areaColor:css('--land'),borderColor:css('--line'),borderWidth:.6},emphasis:{label:{show:false},itemStyle:{areaColor:css('--land')}}},series:[]},true)}
+window.pbOpen=function(){ensureP();if(chart)setTimeout(function(){chart.resize();reflow()},60)};
+function pushPos(a,z,d){var dx=z[0]-a[0],dy=z[1]-a[1],n=Math.hypot(dx,dy)||1;return [z[0]+dx/n*d,z[1]+dy/n*d]}
+function invWords(t){var w=wd(t),x=ALX[String(t).toLowerCase()];return x?w.concat(x.split(' ')):w}
+function outcome(b){if(b[20])return b[21].o;var v=b[6];if(!v||/not provided|inconclusive|disputed|indecisive/i.test(v))return 'n';return wd(v).some(function(w){return invW.indexOf(w)>=0})?'i':'d'}
+function homeInv(c){return wd(c).concat((ALI[c]||'').split(' ')).some(function(w){return w&&invW.indexOf(w)>=0})}
+function defOf(b){var sd=String(b[7]).split(/\s+vs\.?\s+/i);return sd.filter(function(s){return !wd(s).some(function(w){return invW.indexOf(w)>=0})})[0]||sd[1]||sd[0]}
+var YR=function(b){return b[20]?String(Math.floor(b[1])):yrs(b)};
+/* ---- period flags (simplified) ---- */
+function flagKey(t,yr){var s=String(t).toLowerCase(),Q=[[/ottoman|turk/,'ott'],[/confeder/,'con'],[/soviet|ussr/,'sov'],[/united states|union|american|continental/,'uni'],[/england|english/,yr>=1707?'uk':'eng'],[/britain|british|united kingdom/,'uk'],[/franc|french|angevin/,yr<1790?'fra':'frat'],[/mongol|yuan|khan|golden horde/,'mon'],[/hungar/,'hun'],[/byzant/,'byz'],[/venet/,'ven'],[/holy roman/,'hre'],[/habsburg|austria/,'aus'],[/russia/,yr<1917?'rus':'sov'],[/poland|polish/,'pol'],[/japan/,yr<1868?'jpn':'jpr'],[/german|prussia/,yr>=1933&&yr<=1945?'nazi':yr<1871?'prus':'ger'],[/spain|spanish|castil/,yr<1506?'cas':yr<1785?'bur':'spa'],[/safavid|persia|iran/,yr<700?'per':'saf'],[/mamluk|egypt/,'mam'],[/abbasid|caliph/,'abb'],[/scot/,'sco'],[/burgund/,'bur'],[/serb/,'ser'],[/qing/,'qing'],[/china|chinese|ming|song|jin\b/,'ming'],[/romania/,'rou'],[/finland|finnish/,'fin'],[/\bromans?\b|\brome\b|roman (empire|republic)/,'rom'],[/carthag/,'car'],[/mughal|delhi|sultanate/,'mug'],[/dutch|netherlands|holland/,'ned'],[/sweden|swedish/,'swe'],[/vietnam|d.i vi.t|tran/,'vie'],[/ital/,'ita']];for(var i=0;i<Q.length;i++)if(Q[i][0].test(s))return Q[i][1];return null}
+function flagInner(k){var R='#c8102e',W2='#fff',G='#f2c500',EAG='M14 3L16.5 6.5L22 5L19 10L22.5 15L14 12.5L5.5 15L9 10L6 5L11.5 6.5Z';
+var bg=function(c){return '<rect width="28" height="18" fill="'+c+'"/>'};
+var h=function(cs){var n=cs.length;return cs.map(function(c,i){return '<rect y="'+(18/n*i)+'" width="28" height="'+(18/n+.1)+'" fill="'+c+'"/>'}).join('')};
+var v=function(cs){var n=cs.length;return cs.map(function(c,i){return '<rect x="'+(28/n*i)+'" width="'+(28/n+.1)+'" height="18" fill="'+c+'"/>'}).join('')};
+var cross=function(b,f){return bg(b)+'<path d="M10 0h4v18h-4zM0 7h28v4H0z" fill="'+f+'"/>'};
+var disc=function(b,f,r){return bg(b)+'<circle cx="14" cy="9" r="'+(r||5)+'" fill="'+f+'"/>'};
+var sal=function(b,f,w){return bg(b)+'<path d="M0 0L28 18M28 0L0 18" stroke="'+f+'" stroke-width="'+w+'"/>'};
+var cres=function(b,f){return bg(b)+'<circle cx="11" cy="9" r="5" fill="'+f+'"/><circle cx="12.6" cy="9" r="4" fill="'+b+'"/><circle cx="17.5" cy="9" r="1.5" fill="'+f+'"/>'};
+switch(k){
+case 'eng':return cross(W2,R);
+case 'uk':return bg('#012169')+'<path d="M0 0L28 18M28 0L0 18" stroke="#fff" stroke-width="3.5"/><path d="M0 0L28 18M28 0L0 18" stroke="'+R+'" stroke-width="1.6"/><path d="M12 0h4v18h-4zM0 7h28v4H0z" fill="#fff"/><path d="M13 0h2v18h-2zM0 8h28v2H0z" fill="'+R+'"/>';
+case 'fra':return bg('#1d3f94')+'<circle cx="8" cy="6" r="2.3" fill="'+G+'"/><circle cx="20" cy="6" r="2.3" fill="'+G+'"/><circle cx="14" cy="13" r="2.3" fill="'+G+'"/>';
+case 'frat':return v(['#0055a4',W2,'#ef4135']);
+case 'uni':return h(['#b22234',W2,'#b22234',W2,'#b22234',W2,'#b22234'])+'<rect width="12" height="9.8" fill="#3c3b6e"/>';
+case 'con':return sal(R,W2,5)+'<path d="M0 0L28 18M28 0L0 18" stroke="#2a3d8f" stroke-width="2.8"/>';
+case 'ott':return cres('#e30a17',W2);
+case 'mon':return disc('#161616',G,4);
+case 'byz':return cross('#a50021',G);
+case 'hun':return h([R,W2,R,W2]);
+case 'ven':return bg(R)+'<rect x="9" y="5" width="10" height="8" fill="'+G+'"/>';
+case 'aus':return h(['#111',G]);
+case 'hre':return bg(G)+'<path d="'+EAG+'" fill="#111"/>';
+case 'rus':return h(['#111',G,W2]);
+case 'sov':return bg('#cc0000')+'<path d="M5.5 13.5L10 7" stroke="'+G+'" stroke-width="1.3"/><path d="M6.2 5.2a3.4 3.4 0 1 1 4.8 4.4" fill="none" stroke="'+G+'" stroke-width="1.1"/><path d="M8 2.2l.5 1.4H10L8.8 4.5l.5 1.4L8 5l-1.3.9.5-1.4L6 3.6h1.5z" fill="'+G+'"/>';
+case 'nazi':return bg('#d4161c')+'<circle cx="14" cy="9" r="6.4" fill="#fff"/><g transform="rotate(45 14 9)" stroke="#111" stroke-width="1.7" fill="none"><path d="M14 4.4V13.6M9.4 9H18.6M14 4.4H17.6M18.6 9V12.6M14 13.6H10.4M9.4 9V5.4"/></g>';
+case 'rou':return v(['#002b7f',G,'#ce1126']);
+case 'fin':return cross(W2,'#003580');
+case 'pol':return bg(R)+'<path d="'+EAG+'" fill="#fff"/>';
+case 'jpn':return disc(W2,'#bc002d');
+case 'jpr':return bg(W2)+'<g stroke="#bc002d" stroke-width="1.3">'+[0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){var a=i*Math.PI/6;return '<line x1="'+(10+Math.cos(a)*4)+'" y1="'+(9+Math.sin(a)*4)+'" x2="'+(10+Math.cos(a)*24)+'" y2="'+(9+Math.sin(a)*24)+'"/>'}).join('')+'</g><circle cx="10" cy="9" r="4.2" fill="#bc002d"/>';
+case 'prus':return h(['#111',W2]);
+case 'ger':return h(['#111',W2,R]);
+case 'cas':return bg(R)+'<path d="M9 14V8h2V6h2v2h2V6h2v2h2v6z" fill="'+G+'"/>';
+case 'bur':return sal(W2,R,3.5);
+case 'spa':return bg('#c60b1e')+'<rect y="4.5" width="28" height="9" fill="#ffc400"/>';
+case 'saf':return disc('#239f40',G,4.5);
+case 'per':return disc('#2a5db0',G,4.5);
+case 'mam':return bg(G)+'<circle cx="14" cy="9" r="3" fill="#111"/>';
+case 'abb':return bg('#111');
+case 'sco':return sal('#0065bd',W2,4);
+case 'ser':return cross(R,W2);
+case 'qing':return bg(G)+'<circle cx="14" cy="9" r="5" fill="#1b4f9c"/><circle cx="14" cy="9" r="2.2" fill="'+R+'"/>';
+case 'ming':return disc(R,G,4.5);
+case 'rom':return bg(R)+'<rect x="7" y="5" width="14" height="8" fill="none" stroke="'+G+'" stroke-width="1.6"/>';
+case 'car':return disc('#6a1b9a',G,4.5);
+case 'mug':return cres('#1f7a3a',G);
+case 'ned':return h(['#ae1c28',W2,'#21468b']);
+case 'swe':return cross('#006aa7',G);
+case 'vie':return bg('#da251d')+'<circle cx="14" cy="9" r="3.6" fill="'+G+'"/>';
+case 'ita':return v(['#009246',W2,'#ce2b37']);
+default:return null}}
+function miniFlag(key,side,w,h2){var ring=RING[side]||'#9aa0b4',inner=key?flagInner(key):null;if(!inner)inner='<rect width="28" height="18" fill="'+ring+'"/>';return '<svg class="mf" width="'+(w||22)+'" height="'+(h2||14)+'" viewBox="0 0 28 18">'+inner+'<rect width="28" height="18" fill="none" stroke="'+ring+'" stroke-width="2.6"/></svg>'}
+function setC(el,side,keys){var n=keys.length,h2='';for(var i=0;i<n;i++){var a=Math.round(i/n*360-90);h2+='<span class="pcf" style="transform:rotate('+a+'deg) translateX(8px)">'+miniFlag(keys[i],side,20,13)+'</span>'}el.innerHTML=h2;el.style.filter='drop-shadow(0 0 5px '+RING[side]+')'}
+function setU(el,side,key){el.innerHTML=miniFlag(key,side,26,17);el.style.filter='drop-shadow(0 0 4px '+RING[side]+')'}
+function skinU(){UI.forEach(function(e,j){setU(e,'i',KI.length?KI[j%KI.length]:null);e._r=0});UD.forEach(function(e,j){setU(e,'d',KD.length?KD[j%KD.length]:null);e._r=180})}
+function ensureO(){if(ov)return;ov=document.createElement('div');ov.className='pbo';g('pmap').parentNode.appendChild(ov);for(var j=0;j<4;j++){var d=document.createElement('div');d.className='pbu';ov.appendChild(d);UD.push(d)}for(var j2=0;j2<4;j2++){var a=document.createElement('div');a.className='pbu';ov.appendChild(a);UI.push(a)}skinU()}
+function put(el,lon,lat,dx,dy,sc,op,ms,rot){rot=rot||0;var p=chart.convertToPixel('geo',[lon,lat]);if(!p)return;el._s=[lon,lat,dx,dy,sc,op,rot];el.style.transitionDuration=ms+'ms';el.style.opacity=op;el.style.transform='translate('+(p[0]+dx-13)+'px,'+(p[1]+dy-9)+'px) rotate('+rot+'deg) scale('+sc+')'}
+function curZoom(){try{return chart.getOption().geo[0].zoom||1}catch(e){return 1}}
+function placeMK(k){var p=chart.convertToPixel('geo',[k.b[4],k.b[5]]);if(p)k.el.style.transform='translate('+(p[0]-9)+'px,'+(p[1]-9)+'px)'}
+function lod(){var r=curZoom()/BASEZ;MK.forEach(function(k){k.f.style.display=r>=1.7?'inline-block':'none';k.t.style.display=r>=3?'block':'none'})}
+function reflow(){UI.concat(UD).forEach(function(e){if(e&&e._s){var s=e._s;put(e,s[0],s[1],s[2],s[3],s[4],s[5],0,s[6])}});MK.forEach(placeMK);lod()}
+function bind(){if(chart&&!chart._pb){chart._pb=1;chart.on('georoam',reflow)}}
+function clearMK(){MK.forEach(function(k){k.el.remove()});MK=[]}
+function addMK(b){if(b[20]||!ov)return;var o=outcome(b),hi=b[13]>=1e5,el=document.createElement('div');el.className='pmk';el.title=b[0]+' ('+YR(b)+') \u2014 '+b[6]+(hi?' \u00b7 very high casualties':'');
+ el.innerHTML=(hi?'<span class="psk">'+SKULL+'</span>':'')+'<span class="pmf">'+miniFlag(flagKey(b[6],b[1]),o,20,13)+'</span><span class="ft">'+esc(b[0])+'</span>';
+ ov.appendChild(el);var k={el:el,b:b,f:el.querySelector('.pmf'),t:el.querySelector('.ft')};MK.push(k);placeMK(k);lod()}
+function untrail(){TRLS.forEach(function(e){e.remove()});TRLS=[]}
+function hideF(){untrail();clearMK();UI.concat(UD).forEach(function(e){e.style.opacity=0;e._s=null})}
+function trail(a,b,ms,side,keep,cls){if(!keep)untrail();var p=chart.convertToPixel('geo',a),q=chart.convertToPixel('geo',b);if(!p||!q)return;var dx=q[0]-p[0],dy=q[1]-p[1],ang='rotate('+Math.atan2(dy,dx)+'rad)',e=document.createElement('div');e.className='pbt'+(cls?' '+cls:'');e.style.cssText='left:'+p[0]+'px;top:'+p[1]+'px;width:'+Math.hypot(dx,dy)+'px;transform:'+ang+' scaleX(0);'+(cls?'color:'+RING[side||'i']+';background:currentColor':'background:repeating-linear-gradient(90deg,'+RING[side||'i']+' 0 8px,transparent 8px 13px)');ov.insertBefore(e,ov.firstChild);TRLS.push(e);TO.push(setTimeout(function(){e.style.transition='transform '+ms+'ms ease-in-out';e.style.transform=ang+' scaleX(1)'},30))}
+function stat(k){ensureO();untrail();if(!PL)return;var s=PL.ST[Math.min(k,PL.ST.length-1)];UI.forEach(function(e,j){put(e,s.i[j][0],s.i[j][1],0,0,1,1,0,e._r)});UD.forEach(function(e,j){put(e,s.d[j][0],s.d[j][1],0,0,1,1,0,e._r)})}
+var OFF=[-1.5,-.5,.5,1.5];
+function unitv(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy);return n<1e-6?[1,0]:[dx/n,dy/n]}
+function cen(a){var x=0,y=0;a.forEach(function(p){x+=p[0];y+=p[1]});return [x/a.length,y/a.length]}
+function sim(){var T0=[L[0][4],L[0][5]],pi=[],pd=[],ST=[],AS=[],SP=Math.max(1.2,HW*1.8),
+ order=function(arr,t,n){return arr.map(function(p,i){return i}).sort(function(a,c){return (arr[a][0]-t[0])*n[0]+(arr[a][1]-t[1])*n[1]-((arr[c][0]-t[0])*n[0]+(arr[c][1]-t[1])*n[1])})};
+ for(var j=0;j<4;j++){var a=j*Math.PI/2+.6;pi.push([T0[0]-7+3.2*Math.cos(a),T0[1]+3.2*Math.sin(a)]);pd.push([T0[0]+7+3.2*Math.cos(a),T0[1]+3.2*Math.sin(a)])}
+ INITS.forEach(function(x){if(x[0].test(curWar)){pi=x[1].i.map(function(p){return p.slice()});pd=x[1].d.map(function(p){return p.slice()})}});
+ var snap=function(){return {i:pi.map(function(p){return p.slice()}),d:pd.map(function(p){return p.slice()})}};ST.push(snap());
+ L.forEach(function(b){var t=[b[4],b[5]],o=outcome(b),info={items:[],region:null};
+  if(b[20]&&b[21].parts){var used={},usedD={},us=[],uds=[],pushIt=[],stage=[],prong=[];
+   b[21].parts.forEach(function(pt){var bi=-1,bd=1e9,bj=-1,bdd=1e9,m=[(pt.a[0]+pt.z[0])/2,(pt.a[1]+pt.z[1])/2];
+    pi.forEach(function(p,j){if(used[j])return;var d=Math.hypot(p[0]-pt.a[0],p[1]-pt.a[1]);if(d<bd){bd=d;bi=j}});
+    pd.forEach(function(p,j){if(usedD[j])return;var d=Math.hypot(p[0]-m[0],p[1]-m[1]);if(d<bdd){bdd=d;bj=j}});
+    used[bi]=1;usedD[bj]=1;us.push(bi);uds.push(bj);var np=pushPos(pt.a,pt.z,6);
+    pushIt.push({a:pd[bj].slice(),z:np,side:'d',w:0,tm:[750,1900]});pd[bj]=np;
+    stage.push({a:pi[bi].slice(),z:pt.a,side:'i',w:1,tm:[0,700]});prong.push({a:pt.a,z:pt.z,side:'i',w:1,tm:[750,1900]});pi[bi]=pt.z});
+   info.items=pushIt.concat(stage,prong);info.uis=us;info.uds=uds}
+  else if(b[20]){var sd=o,mine=sd==='i'?pi:pd,other=sd==='i'?pd:pi,osd=sd==='i'?'d':'i',ep=b[21].ep,dir=unitv(cen(mine),ep),n=[-dir[1],dir[0]],ord=order(mine,ep,n),pushed=[],own=[];
+   if(b[21].push)other.forEach(function(p,j){var to=[p[0]+dir[0]*5,p[1]+dir[1]*5];pushed.push({a:p.slice(),z:to,side:osd,w:0,tm:[50,900]});other[j]=to});
+   ord.forEach(function(idx,jj){var T=[ep[0]+n[0]*OFF[jj]*SP,ep[1]+n[1]*OFF[jj]*SP];own.push({a:mine[idx].slice(),z:T,side:sd,w:0,tm:[50,900]});mine[idx]=T});
+   info.items=pushed.concat(own);info.region=[1000,1400]}
+  else{var u=unitv(cen(pi),t),n2=[-u[1],u[0]],oi=order(pi,t,n2),od=order(pd,t,n2),m1=[],m2=[],ph=[],du=[];
+   for(var jj=0;jj<4;jj++){var ui=oi[jj],ud=od[jj],D=[t[0]+n2[0]*OFF[jj]*SP,t[1]+n2[1]*OFF[jj]*SP],Ai=pi[ui].slice(),Ad=pd[ud].slice(),Q=o==='i'?pushPos(Ai,D,1.6):o==='d'?pushPos(Ad,D,1.6):null;
+    du.push({ui:ui,ud:ud,Ai:Ai,Ad:Ad,D:D,Q:Q});
+    var mi={a:Ai,z:D,side:'i',w:0,tm:[50,900]},md={a:Ad,z:D,side:'d',w:0,tm:[50,900]};
+    if(o==='i'){m1.push(md);m2.push(mi);ph.push({a:D,z:Q,side:'i',w:0,tm:[1900,650]});pi[ui]=Q}
+    else if(o==='d'){m1.push(mi);m2.push(md);ph.push({a:D,z:Q,side:'d',w:0,tm:[1900,650]});pd[ud]=Q}
+    else{m1.push(mi);m2.push(md)}}
+   info.items=m1.concat(m2,ph);info.duels=du}
+  AS.push(info);ST.push(snap())});
+ return {ST:ST,AS:AS}}
+function burst(t){var p=chart.convertToPixel('geo',t);if(!p)return;var e=document.createElement('div');e.className='pbb';e.textContent='\u2694';e.style.left=p[0]+'px';e.style.top=p[1]+'px';ov.appendChild(e);setTimeout(function(){e.remove()},1000)}
+/* ---- ownership zones: solid colours, so a won region simply takes the victor's colour ---- */
+function feats(){if(FE)return FE;FE={};try{echarts.getMap(MAPN).geoJson.features.forEach(function(f){var q=f.geometry,r=[];if(q.type==='Polygon')r=[q.coordinates[0]];else if(q.type==='MultiPolygon')r=q.coordinates.map(function(p){return p[0]});FE[f.properties.name]=r})}catch(e){}return FE}
+function side(a,b,p){return (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])}
+function inter(a,b,p,q){var A1=b[1]-a[1],B1=a[0]-b[0],C1=A1*a[0]+B1*a[1],A2=q[1]-p[1],B2=p[0]-q[0],C2=A2*p[0]+B2*p[1],d=A1*B2-A2*B1;return d?[(B2*C1-B1*C2)/d,(A1*C2-A2*C1)/d]:p}
+function clipPoly(s,c){var o=s;for(var i=0;i<c.length&&o.length;i++){var a=c[i],b=c[(i+1)%c.length],inp=o;o=[];for(var j=0;j<inp.length;j++){var p=inp[j],q=inp[(j+1)%inp.length],ip=side(a,b,p)>=0,iq=side(a,b,q)>=0;if(ip){o.push(p);if(!iq)o.push(inter(a,b,p,q))}else if(iq)o.push(inter(a,b,p,q))}}return o}
+function circ(cx,cy,r){var cl=[];for(var i=0;i<36;i++){var a=i/36*2*Math.PI;cl.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return cl}
+function zonePolys(b,sc){var rs=feats()[b[3]]||[],cx=b[4],cy=b[5],r=RAD*sc,cl=circ(cx,cy,r),out=[];
+ rs.forEach(function(ring){var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(var i=0;i<ring.length;i++){var p=ring[i];if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}
+  if(x1<cx-r||x0>cx+r||y1<cy-r||y0>cy+r)return;var c=clipPoly(ring,cl);if(c.length>2)out.push(c)});return out}
+function evFull(e){if(e.full)return e.full;var out=[],mx=0;e.c.forEach(function(n){(feats()[n]||[]).forEach(function(ring){var r=e.box?clipPoly(ring,[[e.box[0],e.box[1]],[e.box[2],e.box[1]],[e.box[2],e.box[3]],[e.box[0],e.box[3]]]):ring;if(r.length>2)out.push(r)})});
+ out.forEach(function(r){r.forEach(function(q){var d=Math.hypot(q[0]-e.ep[0],q[1]-e.ep[1]);if(d>mx)mx=d})});e.mx=mx||1;return e.full=out}
+function partRings(pt){if(pt.rr)return pt.rr;var out=[],bx=pt.box,cl=[[bx[0],bx[1]],[bx[2],bx[1]],[bx[2],bx[3]],[bx[0],bx[3]]];pt.c.forEach(function(n){(feats()[n]||[]).forEach(function(r){var c=clipPoly(r,cl);if(c.length>2)out.push(c)})});return pt.rr=out}
+function evPolys(b,p){var e=b[21];if(e.parts){var out=[];e.parts.forEach(function(pt){var rr=partRings(pt);if(p>=1){out=out.concat(rr);return}var bx=pt.box,dir=pt.z[0]>=pt.a[0]?1:-1,lim=dir>0?bx[0]+(bx[2]-bx[0])*p:bx[2]-(bx[2]-bx[0])*p,xa=dir>0?bx[0]:lim,xb=dir>0?lim:bx[2],cl=[[xa,bx[1]],[xb,bx[1]],[xb,bx[3]],[xa,bx[3]]];rr.forEach(function(r){var c=clipPoly(r,cl);if(c.length>2)out.push(c)})});return out}
+ var f=evFull(e);if(p>=1)return f;var cl2=circ(e.ep[0],e.ep[1],e.mx*p),o2=[];f.forEach(function(r){var c=clipPoly(r,cl2);if(c.length>2)o2.push(c)});return o2}
+function putZones(zs){chart.setOption({series:[{id:'pbz',type:'custom',coordinateSystem:'geo',z:2,silent:true,data:zs.map(function(z){return {value:[z.cx,z.cy]}}),renderItem:function(p,api){var z=zs[p.dataIndex];return {type:'group',children:z.polys.map(function(r){return {type:'polygon',shape:{points:r.map(function(q){return api.coord(q)})},style:{fill:z.color,stroke:z.color,lineWidth:.8}}})}}}]})}
+
+function zpolys(i){if(!CZ[i]){var b=L[i],as=PL.AS[i],zs=[];as.items.forEach(function(x){zs.push({color:COL[x.side],polys:corridorPolys(x.a,x.z,x.w?HWE:HW,1)})});if(as.region)zs.push({color:COL[b[21].o],polys:evPolys(b,1)});CZ[i]=zs}return CZ[i]}
+function adj(){if(AD)return AD;AD={};var grid={},f=feats();Object.keys(f).forEach(function(n){var seen={};f[n].forEach(function(ring){ring.forEach(function(q){var key=Math.round(q[0]*10)+','+Math.round(q[1]*10);if(seen[key])return;seen[key]=1;(grid[key]=grid[key]||[]).push(n)})})});
+ var cnt={};Object.keys(grid).forEach(function(k){var a=grid[k];if(a.length<2)return;for(var i=0;i<a.length;i++)for(var j=0;j<a.length;j++)if(i!==j){var c=a[i]+'|'+a[j];cnt[c]=(cnt[c]||0)+1}});
+ Object.keys(cnt).forEach(function(c){if(cnt[c]>=3){var p=c.split('|');(AD[p[0]]=AD[p[0]]||{})[p[1]]=cnt[c]}});return AD}
+function cOwnAt(k){var o={};L.forEach(function(b){(b[20]?b[21].c:[b[3]]).forEach(function(c){o[c]=homeInv(c)?'i':'d'})});for(var i=0;i<k;i++){var b=L[i];if(b[20]&&!b[21].box)b[21].c.forEach(function(c){o[c]=b[21].o})}return o}
+function enclZones(k){if(ENC[k])return ENC[k];var o=cOwnAt(k),a=adj(),f=feats(),out=[];Object.keys(a).forEach(function(c){var nb=Object.keys(a[c]);if(nb.length<2||!f[c])return;var sides={},all=true;nb.forEach(function(n){if(o[n])sides[o[n]]=1;else all=false});var ks=Object.keys(sides);if(all&&ks.length===1&&o[c]!==ks[0])out.push({color:COL[ks[0]],polys:f[c],cx:0,cy:0})});return ENC[k]=out}
+function zonesTo(k,extra){var zs=enclZones(k).slice();for(var i=0;i<k;i++){zpolys(i).forEach(function(z){zs.push({color:z.color,polys:z.polys,cx:0,cy:0})})}if(extra)zs=zs.concat(Array.isArray(extra)?extra:[extra]);putZones(zs)}
+
+function allRings(){if(RR)return RR;RR=[];var f=feats();Object.keys(f).forEach(function(n){f[n].forEach(function(r){var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(var i=0;i<r.length;i++){var p=r[i];if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}RR.push({r:r,b:[x0,y0,x1,y1]})})});return RR}
+function capsule(a,z,hw){var dx=z[0]-a[0],dy=z[1]-a[1],n=Math.hypot(dx,dy);if(n<1e-6)return circ(a[0],a[1],hw);var ux=dx/n,uy=dy/n,au=Math.atan2(uy,ux),m=8,pts=[],i;
+ pts.push([a[0]+uy*hw,a[1]-ux*hw]);pts.push([z[0]+uy*hw,z[1]-ux*hw]);
+ for(i=1;i<m;i++){var t1=au-Math.PI/2+Math.PI*i/m;pts.push([z[0]+Math.cos(t1)*hw,z[1]+Math.sin(t1)*hw])}
+ pts.push([z[0]-uy*hw,z[1]+ux*hw]);pts.push([a[0]-uy*hw,a[1]+ux*hw]);
+ for(i=1;i<m;i++){var t2=au+Math.PI/2+Math.PI*i/m;pts.push([a[0]+Math.cos(t2)*hw,a[1]+Math.sin(t2)*hw])}
+ return pts}
+function corridorPolys(a,z,hw,p){var e=[a[0]+(z[0]-a[0])*p,a[1]+(z[1]-a[1])*p],cap=capsule(a,e,hw),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,out=[];cap.forEach(function(q){if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]});
+ allRings().forEach(function(R){var b=R.b;if(b[2]<x0||b[0]>x1||b[3]<y0||b[1]>y1)return;var c=clipPoly(R.r,cap);if(c.length>2)out.push(c)});return out}
+function runPaint(k,end){var t0=Date.now(),sc=(+spd.value)/900,it=PL.AS[k].items,rg=PL.AS[k].region,b=L[k];(function s(){var el=(Date.now()-t0)/sc,ex=[];it.forEach(function(x){var p=Math.min(1,(el-x.tm[0])/x.tm[1]);if(p<=0)return;ex.push({color:COL[x.side],polys:corridorPolys(x.a,x.z,x.w?HWE:HW,p),cx:0,cy:0})});if(rg){var p2=Math.min(1,(el-rg[0])/rg[1]);if(p2>0)ex.push({color:COL[b[21].o],polys:evPolys(b,p2),cx:0,cy:0})}zonesTo(k,ex);if(el<end)TO.push(setTimeout(s,45));else zonesTo(k+1)})()}
+function baseRegions(){var n={};L.forEach(function(b){(b[20]?b[21].c:[b[3]]).forEach(function(c){n[c]=1})});return Object.keys(n).map(function(c){var inv=homeInv(c);return {name:c,itemStyle:{areaColor:inv?INIT.i:INIT.d,borderColor:'rgba(255,255,255,.7)'}}})}
+function capt(b,o,dt){return YR(b)+' \u00b7 '+b[0]+(b[20]?'':' \u2014 '+(o==='i'?INVT+' takes the region':o==='d'?dt+' holds the region':'inconclusive'))}
+function frame(k){if(!chart)return;
+ var bs=L.slice(0,k).filter(function(b){return !b[20]}),past=bs.slice(0,-1).map(function(b){return {name:b[0],value:[b[4],b[5]],itemStyle:{color:RING[outcome(b)],borderColor:'#fff',borderWidth:1}}}),cb=bs[bs.length-1];
+ chart.setOption({geo:{regions:baseRegions()},series:[{id:'pb2',type:'scatter',coordinateSystem:'geo',z:5,symbolSize:6,data:past},{id:'pb',type:'effectScatter',coordinateSystem:'geo',z:6,symbolSize:11,rippleEffect:{scale:4,brushType:'stroke'},itemStyle:{borderColor:'#fff',borderWidth:1.5},data:cb?[{name:cb[0],value:[cb[4],cb[5]],itemStyle:{color:RING[outcome(cb)]}}]:[]}]});
+ zonesTo(k);ensureO();clearMK();for(var i=0;i<k;i++)addMK(L[i]);
+ lbl.textContent=k===0?'Press play to start.':capt(L[k-1],outcome(L[k-1]),defOf(L[k-1]))+'  ('+k+'/'+L.length+')'}
+function stop(){TO.forEach(clearTimeout);TO=[];timer=null;btn.textContent='\u25b6 Play';if(L.length&&chart){frame(step);stat(step)}}
+function mn(c){var k=norm(c),m=byN[k];(ALIAS[k]||[]).forEach(function(a){if(!m&&byN[a])m=byN[a]});return m||c}
+function evRec(e){var r=[e[1],Math.floor(e[0]),0,mn(e[2][0]),e[5][0],e[5][1],e[3]==='i'?INVT:'Defender','','','','','',0,0,'','',undefined,0,0,0,true,{c:e[2].map(mn),o:e[3],box:e[4],ep:e[5],push:!!e[7],parts:e[6]?e[6].map(function(p){return {c:p.c.map(mn),box:p.box,a:p.a,z:p.z}}):null}];return r}
+function build(w){var arr=w[1].map(function(b){return {k:keyOf(b),b:b}}),ev=null;EVS.forEach(function(x){if(x[0].test(w[0]))ev=x[1]});
+ if(ev)ev.forEach(function(e){arr.push({k:e[0],b:evRec(e)})});arr.sort(function(a,c){return a.k-c.k});var list=arr.map(function(x){return x.b});
+ if(!ev){var by={},ins=[];list.forEach(function(b,i){(by[b[3]]=by[b[3]]||[]).push(i)});
+  Object.keys(by).forEach(function(c){var ix=by[c];if(ix.length<2||!feats()[c])return;var os=ix.map(function(i){return outcome(list[i])}),last=os[os.length-1],wi=os.filter(function(o){return o==='i'}).length,wdd=os.filter(function(o){return o==='d'}).length,lb=list[ix[ix.length-1]];
+   if(last==='i'&&wi>=2)ins.push([ix[ix.length-1],evRec([lb[1]+.01,INVT+' conquers '+c,[c],'i',null,[lb[4],lb[5]]])]);
+   else if(last==='d'&&wi>=1&&wdd>=2)ins.push([ix[ix.length-1],evRec([lb[1]+.01,c+' is held by the defenders',[c],'d',null,[lb[4],lb[5]]])])});
+  ins.sort(function(a,b){return b[0]-a[0]}).forEach(function(x){list.splice(x[0]+1,0,x[1])})}
+ return list}
+function sideKeys0(side){var cnt={};L.forEach(function(b){if(b[20])return;String(b[7]).split(/\s+vs\.?\s+/i).forEach(function(p){var isI=wd(p).some(function(w){return invW.indexOf(w)>=0});if((side==='i')!==isI)return;p.split(/\s*(?:,|&| and )\s*/).forEach(function(n){var k=flagKey(n,b[1]);if(k)cnt[k]=(cnt[k]||0)+1})})});
+ var ks=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,3);if(side==='i'){var mk=flagKey(INVT,L[0][1]);if(mk){ks=[mk].concat(ks.filter(function(x){return x!==mk})).slice(0,3)}}while(ks.length<3)ks.push(ks[0]||null);return ks}
+var INITS=[[/eastern front/i,{i:[[10,52],[8.5,50],[12,54],[9,48.5]],d:[[29,57],[33,54],[32,49.5],[40,55]]}]];
+var ALLY=[[/eastern front/i,['Germany'],['Soviet Union']],[/western front/i,['Germany','Italy'],['Britain','United States','France','Poland']],[/pacific war/i,['Japan'],['United States','Britain','China']]];
+function sideKeys(side){var al=null;ALLY.forEach(function(a){if(a[0].test(curWar))al=side==='i'?a[1]:a[2]});var ks=sideKeys0(side).filter(function(x,i,a){return x&&a.indexOf(x)===i});
+ if(al){var y=L[0][1];ks=al.map(function(n){return flagKey(n,y)}).filter(function(x){return x})}
+ var base=ks.length;while(ks.length<5)ks.push(base?ks[ks.length%base]:null);return ks.slice(0,5)}
+function load(i){stop();step=0;CZ=[];if(i===''){hideF();L=[];rng.max=0;rng.value=0;lbl.textContent='Choose a war, then press play.';return}
+ ensureP();if(!chart){lbl.textContent='The map is still loading.';return}bind();
+ var w=W[+i],p=w[1].slice().sort(function(a,b){return a[1]-b[1]})[0][7].split(/\s+vs\.?\s+/i);INVT=p[0];
+ SIDES.forEach(function(s){if(s[0].test(w[0]))INVT=s[1]});curWar=w[0];
+ invW=invWords(INVT);L=build(w);KI=sideKeys('i');KD=sideKeys('d');PL=null;ENC={};
+ g('pbi').textContent=INVT;g('pbd').textContent='Defender';
+ rng.max=L.length;rng.value=0;resetMap();ensureO();skinU();
+ var xs=[],ys=[];L.forEach(function(b){xs.push(b[4]);ys.push(b[5]);if(b[20]&&b[21].box){}});var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+ RAD=Math.max(1.4,Math.min(5.5,Math.max(x1-x0,y1-y0)/9));HW=Math.max(.8,Math.min(3,RAD*.5));HWE=Math.max(1.8,Math.min(4.5,RAD*.9));PL=sim();
+ var z=Math.max(1,Math.min(7,Math.min(360/(x1-x0+16),160/(y1-y0+10))*0.8));BASEZ=z;
+ chart.setOption({geo:{center:[(x0+x1)/2,(y0+y1)/2],zoom:z}});frame(0);stat(0)}
+function animate(k,cb){ensureO();var b=L[k],o=outcome(b),sc=(+spd.value)/900,at=function(f,ms){TO.push(setTimeout(f,ms*sc))},as=PL.AS[k],s0=PL.ST[k],s1=PL.ST[k+1],
+ hd=function(a,c){var p=chart.convertToPixel('geo',a),q=chart.convertToPixel('geo',c);return p&&q?Math.round(Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI):0};
+ stat(k);
+ if(b[20]&&b[21].parts){var ps=b[21].parts;lbl.textContent=capt(b,o)+'\u2026';
+  ps.forEach(function(pt,j){var el=UI[as.uis[j]],rot=hd(pt.a,pt.z),ed=UD[as.uds[j]],np=s1.d[as.uds[j]],rd=hd(pt.z,np);el._r=rot;ed._r=rd;put(el,pt.a[0],pt.a[1],0,0,1.1,1,700*sc,rot);
+   at(function(){put(el,pt.z[0],pt.z[1],0,0,1.3,1,1900*sc,rot);put(ed,np[0],np[1],0,0,1,1,1900*sc,rd);trail(pt.a,pt.z,1900*sc,'i',true,'pba')},750)});
+  runPaint(k,2700);at(function(){step=k+1;rng.value=step},750);
+  at(function(){untrail();ps.forEach(function(pt,j){put(UI[as.uis[j]],pt.z[0],pt.z[1],0,0,1,1,300*sc,hd(pt.a,pt.z))})},2800);at(cb,3000);return}
+ if(b[20]){lbl.textContent=capt(b,o)+'\u2026';
+  ['i','d'].forEach(function(sd){(sd==='i'?UI:UD).forEach(function(el,j){var p=s0[sd][j],q=s1[sd][j];if(p[0]===q[0]&&p[1]===q[1])return;var r=hd(p,q);el._r=r;at(function(){put(el,q[0],q[1],0,0,1.15,1,900*sc,r)},50)})});
+  runPaint(k,2400);at(function(){step=k+1;rng.value=step},1000);
+  at(function(){UI.concat(UD).forEach(function(el){if(el._s)put(el,el._s[0],el._s[1],0,0,1,el._s[5],300*sc,el._r)})},2400);at(cb,2700);return}
+ var dt=defOf(b);lbl.textContent=YR(b)+' \u00b7 '+b[0]+' \u2014 '+INVT+' advances\u2026';
+ as.duels.forEach(function(d){var eI=UI[d.ui],eD=UD[d.ud],rI=hd(d.Ai,d.D),rD=hd(d.Ad,d.D),D=d.D;
+  at(function(){eI._r=rI;eD._r=rD;put(eI,D[0],D[1],-20,0,1,1,900*sc,rI);put(eD,D[0],D[1],20,0,1,1,900*sc,rD)},50);
+  at(function(){put(eI,D[0],D[1],-14,0,1.1,1,300*sc,rI);put(eD,D[0],D[1],14,0,1.1,1,300*sc,rD)},1500);
+  if(o!=='n')at(function(){put(eI,d.Q[0],d.Q[1],-14,0,1.1,1,650*sc,rI);put(eD,d.Q[0],d.Q[1],14,0,1.1,1,650*sc,rD)},1900);
+  at(function(){var back=function(el,p){var r=hd(D,p);el._r=r;put(el,p[0],p[1],0,0,1,1,1000*sc,r)};
+   if(o==='i'){put(eI,d.Q[0],d.Q[1],0,0,1.3,1,500*sc,rI);back(eD,d.Ad)}else if(o==='d'){put(eD,d.Q[0],d.Q[1],0,0,1.3,1,500*sc,rD);back(eI,d.Ai)}else{back(eI,d.Ai);back(eD,d.Ad)}},2600);
+  at(function(){if(o==='i')put(eI,d.Q[0],d.Q[1],0,0,1,1,300*sc,rI);else if(o==='d')put(eD,d.Q[0],d.Q[1],0,0,1,1,300*sc,rD)},3600)});
+ at(function(){lbl.textContent=YR(b)+' \u00b7 '+b[0]+' \u2014 all flags meet '+dt+' one-on-one'},1000);
+ at(function(){lbl.textContent=o==='n'?YR(b)+' \u00b7 '+b[0]+' \u2014 neither side gives way':YR(b)+' \u00b7 '+b[0]+' \u2014 '+(o==='i'?INVT+' pushes '+dt+' back':dt+' pushes '+INVT+' back')},1900);
+ at(function(){step=k+1;rng.value=step;
+  chart.setOption({series:[{id:'pb2',data:L.slice(0,k).filter(function(x){return !x[20]}).map(function(x){return {name:x[0],value:[x[4],x[5]],itemStyle:{color:RING[outcome(x)],borderColor:'#fff',borderWidth:1}}})},{id:'pb',data:[{name:b[0],value:[b[4],b[5]],itemStyle:{color:RING[o]}}]}]});
+  lbl.textContent=capt(b,o,dt)+'  ('+(k+1)+'/'+L.length+')';addMK(b)},2600);
+ runPaint(k,2700);at(cb,3800)}
+function runChain(){timer=1;(function nx(){if(!timer)return;if(step>=L.length){stop();return}animate(step,nx)})()}
+function play(){if(!L.length){lbl.textContent='Choose a war first.';return}
+ if(timer){stop();return}if(step>=L.length){step=0;rng.value=0;frame(0);stat(0)}
+ btn.textContent='\u275a\u275a Pause';runChain()}
+function find(q){q=q.trim().toLowerCase();if(!q)return;var i=-1,lc=function(s){return s.toLowerCase()};
+ W.forEach(function(x,j){if(i<0&&lc(x[0])===q)i=j});
+ if(i<0)W.forEach(function(x,j){if(i<0&&lc(x[0]).indexOf(q)>=0)i=j});
+ if(i<0){lbl.textContent='No war found for \u201c'+q+'\u201d. Try a war name such as \u201cEastern Front\u201d.';return}
+ sel.value=String(i);load(String(i))}
+g('pbq').addEventListener('change',function(){find(this.value)});
+var zb=function(f){return function(){if(chart){chart.setOption({geo:{zoom:Math.max(1,curZoom()*f)}});reflow()}}};g('pzi').addEventListener('click',zb(1.4));g('pzo').addEventListener('click',zb(1/1.4));
+sel.addEventListener('change',function(){load(sel.value)});btn.addEventListener('click',play);
+rng.addEventListener('input',function(){stop();step=+rng.value;frame(step);stat(step)});
+spd.addEventListener('change',function(){if(timer){stop();play()}});
+g('pbr').addEventListener('click',function(){stop();step=0;rng.value=0;if(chart){chart.setOption({series:[{id:'pb',data:[]},{id:'pb2',data:[]},{id:'pbz',data:[]}]})}clearMK();if(sel.value!==''){load(sel.value)}else if(chart){resetMap()}});
+})();
 </script></body></html>
